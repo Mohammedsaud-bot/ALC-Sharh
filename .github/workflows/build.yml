@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run:  for f in *.zip; do unzip -o "$f"; done
+      - run: for f in *.zip; do unzip -o "$f"; done
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -25,16 +25,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: node ALC-Sharh/ci/gen_audio.mjs
+      - run: bash ALC-Sharh/ci/build_all.sh
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVEN_VOICE_ID: ${{ secrets.ELEVEN_VOICE_ID }}
-          AUDIO_CACHE: ${{ github.workspace }}/audio-cache
-      - run: gradle assembleDebug
-        working-directory: ALC-Sharh
-      - run: cp ALC-Sharh/app/build/outputs/apk/debug/app-debug.apk ALC-Sharh.apk
+          ELEVEN_MODEL: ${{ vars.ELEVEN_MODEL }}
+      - name: Save voice files to repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add voice
+          git commit -m "Alden voice clips [skip ci]" || echo "no new voice"
+          git push || echo "push failed"
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: ALC-Sharh v1.${{ github.run_number }}
-          files: ALC-Sharh.apk
+          tag_name: v2.${{ github.run_number }}
+          name: ALC v2.${{ github.run_number }}
+          files: out/*.apk
