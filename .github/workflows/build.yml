@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ALC-Sharh-android.zip
+      - run:       - run: for f in *.zip; do unzip -o "$f"; done
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
