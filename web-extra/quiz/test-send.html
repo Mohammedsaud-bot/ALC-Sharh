@@ -6,10 +6,10 @@
 <script>
 const o=document.getElementById('o');
 document.getElementById('b').onclick=async()=>{
-  o.textContent='sending to '+window.QUIZ_CONFIG.formsubmit+' ...';
+  o.textContent='sending...';
   try{
-    const r=await fetch(window.QUIZ_CONFIG.formsubmit,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'تجربة إرسال درجات ALC',_template:'table',_captcha:'false','اسم الطالب':'تجربة','الدرجة':'50 / 50'})});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:window.QUIZ_CONFIG.web3formsKey,subject:'تجربة إرسال درجات ALC',from_name:'اختبارات ALC','اسم الطالب':'تجربة','الدرجة':'50 / 50'})});
     o.textContent='HTTP '+r.status+'\n'+await r.text();
   }catch(e){o.textContent='ERROR: '+e}
 };

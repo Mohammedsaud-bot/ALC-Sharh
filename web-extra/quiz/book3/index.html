@@ -112,7 +112,7 @@ const QS=[
 const app=document.getElementById('app'), bar=document.getElementById('bar');
 let order=[], i=0, score=0, wrong=[], bySec={}, student='';
 const QUIZ='Book 3';
-const CFG=window.QUIZ_CONFIG||{}, SHEET=CFG.sheetUrl||'', MAIL=CFG.formsubmit||'';
+const CFG=window.QUIZ_CONFIG||{}, SHEET=CFG.sheetUrl||'', MAIL=CFG.web3formsKey||'';
 function getSaved(){try{return localStorage.getItem('alc_student')||''}catch(e){return ''}}
 function save(n){try{localStorage.setItem('alc_student',n)}catch(e){}}
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
@@ -178,8 +178,8 @@ function send(pct){
   const jobs=[];
   if(SHEET) jobs.push(fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name:student,quiz:QUIZ,score,total:QS.length,pct,v:s(V),g:s(G),o:s(O),wrong:wr})}).then(()=>true));
-  if(MAIL) jobs.push(fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({_subject:'درجة '+QUIZ+': '+student+' — '+score+'/'+QS.length,_template:'table',_captcha:'false',
+  if(MAIL) jobs.push(fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:MAIL,subject:'درجة '+QUIZ+': '+student+' — '+score+'/'+QS.length,from_name:'اختبارات ALC',
       'اسم الطالب':student,'الاختبار':QUIZ,'الدرجة':score+' / '+QS.length,'النسبة':pct+'%',
       'الكلمات':s(V),'القواعد':s(G),'الأضداد':s(O),'الأخطاء':wr||'ولا خطأ',
       'الوقت':new Date().toLocaleString('ar-SA',{timeZone:'Asia/Riyadh'})})})
