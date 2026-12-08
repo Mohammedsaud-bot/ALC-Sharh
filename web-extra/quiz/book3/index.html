@@ -112,7 +112,7 @@ const QS=[
 const app=document.getElementById('app'), bar=document.getElementById('bar');
 let order=[], i=0, score=0, wrong=[], bySec={}, student='';
 const QUIZ='Book 3';
-const SHEET=(window.QUIZ_CONFIG&&window.QUIZ_CONFIG.sheetUrl)||'';
+const CFG=window.QUIZ_CONFIG||{}, SHEET=CFG.sheetUrl||'', MAIL=CFG.formsubmit||'';
 function getSaved(){try{return localStorage.getItem('alc_student')||''}catch(e){return ''}}
 function save(n){try{localStorage.setItem('alc_student',n)}catch(e){}}
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
@@ -170,14 +170,21 @@ function done(){
 }
 function send(pct){
   const el=document.getElementById('sent');
-  if(!SHEET){return}
+  if(!SHEET&&!MAIL){return}
   const s=x=>(bySec[x]||[0,0]).join('/');
-  const body=JSON.stringify({name:student,quiz:QUIZ,score,total:QS.length,pct,v:s(V),g:s(G),o:s(O),
-    wrong:wrong.map(w=>w[0]+' ← '+w[1]+' (الصح: '+w[2]+')').join(' | ')});
+  const wr=wrong.map(w=>w[0]+' ← '+w[1]+' (الصح: '+w[2]+')').join(' | ');
+  const fail=()=>{el.textContent='ما قدرنا نرسل الدرجة. تأكد من الإنترنت وصوّر هذي الشاشة للأستاذ.'};
   el.textContent='جاري إرسال درجتك للأستاذ…';
-  fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})
-    .then(()=>{el.textContent='✓ وصلت درجتك للأستاذ'})
-    .catch(()=>{el.textContent='ما قدرنا نرسل الدرجة. تأكد من الإنترنت وصوّر هذي الشاشة للأستاذ.'});
+  const jobs=[];
+  if(SHEET) jobs.push(fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({name:student,quiz:QUIZ,score,total:QS.length,pct,v:s(V),g:s(G),o:s(O),wrong:wr})}).then(()=>true));
+  if(MAIL) jobs.push(fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:'درجة '+QUIZ+': '+student+' — '+score+'/'+QS.length,_template:'table',_captcha:'false',
+      'اسم الطالب':student,'الاختبار':QUIZ,'الدرجة':score+' / '+QS.length,'النسبة':pct+'%',
+      'الكلمات':s(V),'القواعد':s(G),'الأضداد':s(O),'الأخطاء':wr||'ولا خطأ',
+      'الوقت':new Date().toLocaleString('ar-SA',{timeZone:'Asia/Riyadh'})})})
+    .then(r=>r.json()).then(j=>String(j.success)==='true'));
+  Promise.all(jobs).then(r=>{r.some(Boolean)?el.textContent='✓ وصلت درجتك للأستاذ':fail()}).catch(fail);
 }
 start();
 </script>
