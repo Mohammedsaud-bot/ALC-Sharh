@@ -39,6 +39,10 @@ header h1{font-size:1.15rem;margin:0}
 .rev .ans{direction:ltr;text-align:left}
 .rev .x{color:var(--bad)} .rev .v{color:var(--ok)}
 .muted{color:var(--muted);font-size:.9rem}
+.name{width:100%;font:inherit;font-size:1.05rem;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-top:10px}
+.name:focus{outline:none;border-color:var(--accent)}
+.err{color:var(--bad);font-size:.9rem;min-height:1.4em;margin-top:4px}
+.sent{text-align:center;font-size:.9rem;margin-top:8px}
 </style>
 </head>
 <body>
@@ -47,6 +51,7 @@ header h1{font-size:1.15rem;margin:0}
   <div class="bar"><i id="bar"></i></div>
   <div id="app" class="card"></div>
 </div>
+<script src="../config.js"></script>
 <script>
 // [السؤال, [الإجابة الصحيحة أولًا, ...خيارات], الشرح, القسم]
 const V="الكلمات", G="القواعد", O="الأضداد";
@@ -105,15 +110,27 @@ const QS=[
 ["The opposite of \"noon\" is ___.",["midnight","afternoon","lunch","early"],"عكس noon ← midnight.",O]
 ];
 const app=document.getElementById('app'), bar=document.getElementById('bar');
-let order=[], i=0, score=0, wrong=[], bySec={};
+let order=[], i=0, score=0, wrong=[], bySec={}, student='';
+const QUIZ='Book 3';
+const SHEET=(window.QUIZ_CONFIG&&window.QUIZ_CONFIG.sheetUrl)||'';
+function getSaved(){try{return localStorage.getItem('alc_student')||''}catch(e){return ''}}
+function save(n){try{localStorage.setItem('alc_student',n)}catch(e){}}
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function start(){
   app.innerHTML=`<div class="start"><p><b>50 سؤال</b> على كلمات وقواعد وأضداد Book 3.</p>
   <p class="muted">كل سؤال له 4 اختيارات وإجابة وحدة صحيحة. بعد ما تختار يطلع لك الشرح.</p>
+  <label for="nm"><b>اكتب اسمك الثلاثي</b></label>
+  <input class="name" id="nm" autocomplete="name" maxlength="60">
+  <div class="err" id="er"></div>
   <button class="btn" id="go">ابدأ الاختبار</button></div>`;
   bar.style.width='0';
-  document.getElementById('go').onclick=()=>{order=shuf(QS.map((_,k)=>k));i=0;score=0;wrong=[];bySec={};show()};
+  const nm=document.getElementById('nm'); nm.value=getSaved();
+  document.getElementById('go').onclick=()=>{
+    const n=nm.value.replace(/\s+/g,' ').trim();
+    if(n.length<3||n.split(' ').length<2){document.getElementById('er').textContent='اكتب اسمك الأول واسم العائلة على الأقل';nm.focus();return}
+    student=n; save(n);
+    order=shuf(QS.map((_,k)=>k));i=0;score=0;wrong=[];bySec={};show()};
 }
 function show(){
   const [q,opts,ex,sec]=QS[order[i]];
@@ -140,14 +157,27 @@ function done(){
   bar.style.width='100%';
   const pct=Math.round(score/QS.length*100);
   const msg=pct>=90?'ممتاز!':pct>=75?'زين جدًا':pct>=60?'زين، راجع أخطاءك':'تحتاج مراجعة';
-  app.innerHTML=`<div class="big">${score} / ${QS.length}</div>
+  app.innerHTML=`<p style="text-align:center;margin:0 0 4px"><b>${esc(student)}</b></p><div class="big">${score} / ${QS.length}</div>
   <p style="text-align:center;margin:0">${pct}% · ${msg}</p>
   <div class="rows">${[V,G,O].map(s=>`<div class="row"><span>${s}</span><span>${(bySec[s]||[0,0])[0]} / ${(bySec[s]||[0,0])[1]}</span></div>`).join('')}</div>
   ${wrong.length?`<div class="rev"><b>أخطاؤك (${wrong.length})</b>${wrong.map(w=>`<div class="item"><div class="en">${esc(w[0])}</div>
   <div class="ans"><span class="x">✗ ${esc(w[1])}</span> &nbsp; <span class="v">✓ ${esc(w[2])}</span></div><div class="muted">${esc(w[3])}</div></div>`).join('')}</div>`:''}
+  <div class="sent muted" id="sent"></div>
   <button class="btn" id="again">أعد الاختبار</button>`;
+  send(pct);
   document.getElementById('again').onclick=start;
   window.scrollTo(0,0);
+}
+function send(pct){
+  const el=document.getElementById('sent');
+  if(!SHEET){return}
+  const s=x=>(bySec[x]||[0,0]).join('/');
+  const body=JSON.stringify({name:student,quiz:QUIZ,score,total:QS.length,pct,v:s(V),g:s(G),o:s(O),
+    wrong:wrong.map(w=>w[0]+' ← '+w[1]+' (الصح: '+w[2]+')').join(' | ')});
+  el.textContent='جاري إرسال درجتك للأستاذ…';
+  fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})
+    .then(()=>{el.textContent='✓ وصلت درجتك للأستاذ'})
+    .catch(()=>{el.textContent='ما قدرنا نرسل الدرجة. تأكد من الإنترنت وصوّر هذي الشاشة للأستاذ.'});
 }
 start();
 </script>
