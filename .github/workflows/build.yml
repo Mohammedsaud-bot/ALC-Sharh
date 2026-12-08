@@ -43,6 +43,7 @@ jobs:
           unzip -q out/ALC_Library-Alden.apk 'assets/public/*' -d webtmp
           cp -r webtmp/assets/public/. site/
           cp -r ALC-Sharh/app/src/main/assets/. site/sharh/
+          if [ -d web-extra ]; then cp -r web-extra/. site/; fi
           touch site/.nojekyll
           cd site
           git init -q -b gh-pages
