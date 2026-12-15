@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح كتب ALC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مدرّب صبور، واضح، عملي
+   IDEA: دفتر تدريب عسكري: غلاف زيتي، صفحات رملية، ختم برتقالي للتصحيح
+   PICTURE: رف الكتب ٣–١٢ كأزرار كبيرة، ثم بطاقات الدرس
+   COLOUR and TYPE: زيتي #2f3a26، رملي #efe9dc، برتقالي إشارة #d9622b — IBM Plex Sans Arabic + Inter Tight للإنجليزي
+   LAYOUT: عمود واحد حتى 860px، تبويبات ثابتة أعلى الكتاب */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#14170f);--card:light-dark(#fffdf8,#1e2318);--ink:light-dark(#1d2117,#ece7da);--mute:light-dark(#5d6152,#a9ab9c);--olive:light-dark(#2f3a26,#3c4a30);--acc:#d9622b;--ok:light-dark(#2f6b3a,#7fc48b);--bad:light-dark(#b3321c,#ff8a70);--line:light-dark(#d9d1bf,#333a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"Inter Tight",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--olive);color:#f3eee2;padding:26px 0 22px}
+.top h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.1;font-weight:700}
+.top p{margin:8px 0 0;color:#d8d3c2;font-size:15px}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+.bk{min-height:64px;border:0;border-radius:10px;background:#3f4d33;color:#f3eee2;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;border-bottom:4px solid #24301c}
+.bk b{font:700 22px "Inter Tight",sans-serif}.bk small{font-size:12px;opacity:.8}
+.bk[aria-current=true]{background:var(--acc);border-bottom-color:#9e4219}
+.bk .pr{display:block;height:3px;width:70%;margin-top:4px;background:#ffffff33;border-radius:2px;overflow:hidden}
+.bk .pr i{display:block;height:100%;background:#f3eee2}
+.note{font-size:13px;color:#cfc9b6;margin-top:12px}
+@media(max-width:420px){.shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bk b{font-size:19px}.bk small{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<h1>شرح كتب ALC بالعربي</h1>
+<p>الطبعة القديمة — الكتب من ٣ إلى ١٢: شرح مفصل للقواعد، مفردات بالصوت، وتدريب مع تصحيح.</p>
+<nav class="shelf" id="shelf" aria-label="الكتب"></nav>
+<div class="note">ترتيب الدروس تقريبي ومكتوب من المعرفة العامة بمنهج ALC، وممكن يختلف شوي عن نسختك.</div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{font-size:12px;background:var(--acc);color:#fff;border-radius:10px;padding:0 6px;margin-inline-start:6px}
+main{padding:22px 0 60px}
+h2{font-size:28px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h3{margin:0;font-size:21px;line-height:1.3}
+.card h3 .en{display:block;font-size:15px;color:var(--acc);font-weight:700}
+.form{background:var(--bg);border-radius:8px;padding:8px 12px;margin:10px 0;font-weight:600}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex div{flex:1}.ex .en{display:block;font-weight:500}.ex .ar{color:var(--mute);font-size:15px}
+.tip{margin-top:10px;font-size:15px;border-inline-start:3px solid var(--acc);padding-inline-start:10px}
+.sp{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.sp svg{width:20px;height:20px}
+.intro{background:var(--olive);color:#f3eee2;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.toc a{font-size:14px;padding:6px 12px;border-radius:16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--card)}
+.card h4{margin:16px 0 6px;font-size:16px;color:var(--acc)}
+.card p{margin:0 0 8px}
+.uses{margin:0;padding-inline-start:20px}.uses li{margin:3px 0}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td:first-child{white-space:nowrap;font-weight:600;width:1%}
+table.t .en{font-weight:500}
+.bad-t{color:var(--bad);text-decoration:line-through}.ok-t{color:var(--ok);font-weight:600}
+.mis td{font-size:14px}
+@media(max-width:560px){.mis tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.mis td{border:0;padding:1px 0}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.voc{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.voc div{flex:1}.voc .w{font:700 18px "Inter Tight",sans-serif}.voc .m{font-weight:600}.voc .s{font-size:14px;color:var(--mute)}
+</style>
+<div class="tabs"><div class="wrap" id="tabs" role="tablist"></div></div>
+<main><div class="wrap" id="view"></div></main>
+
+<style>
+.q{font-size:19px;font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;direction:ltr;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-family:"Inter Tight",sans-serif;font-size:16px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.fb{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg)}
+.fb b.k{color:var(--ok)}.fb b.x{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--acc);color:#fff;font-weight:700}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}.meter i{display:block;height:100%;background:var(--acc)}
+.score{font:700 52px "Inter Tight",sans-serif;line-height:1}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+</style>
+
+<script>
+{
+const B={};
+B[3]={t:"المضارع المستمر، There is/are، حروف المكان",
+i:"في هذا الكتاب تتعلم كيف توصف اللي يصير قدامك الحين، وكيف تقول وش الموجود في المكان، ووين مكان الأشياء بالضبط. هذي أساسيات بتحتاجها في كل الكتب الجاية.",
+g:[
+{t:"Present Continuous",a:"المضارع المستمر",
+x:["المضارع المستمر يوصف حدث شغّال في لحظة الكلام نفسها. لما تقول I am reading فأنت تقصد إنك الحين، في هذي اللحظة، ماسك الكتاب وتقرأ.",
+"يتكون من جزئين: فعل be المناسب للفاعل (am أو is أو are)، وبعده الفعل الأساسي مضاف له ing. الجزء الأول يتغير حسب الفاعل، والجزء الثاني ثابت.",
+"في العربي ما عندنا فرق واضح بين «أقرأ» كعادة و«أقرأ» الحين، لكن في الإنجليزي الفرق مهم: I read = عادتي أقرأ، I am reading = أقرأ الحين."],
+u:["حدث يصير الحين: She is talking on the phone.","حدث مؤقت هالفترة: I am living in the barracks this month.","مع كلمات: now, right now, at the moment, Look!, Listen!"],
+f:[["مثبت","I am / He-She-It is / We-You-They are + V-ing"],["نفي","am not / isn't / aren't + V-ing"],["سؤال","Am/Is/Are + فاعل + V-ing ?"],["جواب قصير","Yes, I am. / No, he isn't."]],
+e:[["I am reading the book now.","أنا أقرأ الكتاب الحين."],["The soldiers are running.","الجنود يركضون."],["Is she writing a letter? — Yes, she is.","هل هي تكتب رسالة؟ — نعم."],["They aren't watching TV.","هم ما يشاهدون التلفزيون."],["What are you doing? — I'm studying.","وش تسوي؟ — أذاكر."],["Listen! The sergeant is calling us.","اسمع! الرقيب ينادينا."]],
+m:[["I reading now.","I am reading now.","لازم فعل be قبل ing."],["She is write.","She is writing.","بعد is الفعل ياخذ ing."],["He are running.","He is running.","he تاخذ is."],["Are you study?","Are you studying?","السؤال بعد are الفعل مع ing."]],
+p:"قاعدة الإملاء: write → writing (نحذف e)، run → running (نكرر الحرف الأخير بعد حرف علة واحد)، study → studying (بدون تغيير)."},
+{t:"There is / There are",a:"يوجد / توجد",
+x:["نستخدم There is و There are عشان نخبر إن فيه شي موجود في مكان معين. كلمة There هنا ما معناها «هناك»، هي مجرد بداية للجملة.",
+"إذا الاسم اللي بعدها مفرد أو غير معدود نستخدم is، وإذا جمع نستخدم are. انتبه للاسم اللي بعدها مباشرة، هو اللي يحدد."],
+u:["وصف محتويات غرفة أو مكان.","السؤال عن وجود شي: Is there a bank near here?","مع أعداد: There are twenty students in the class."],
+f:[["مثبت مفرد","There is (There's) + a/an + اسم مفرد"],["مثبت جمع","There are + اسم جمع"],["نفي","There isn't a… / There aren't any…"],["سؤال","Is there a…? / Are there any…?"],["كم؟","How many + جمع + are there?"]],
+e:[["There is a clock in the office.","فيه ساعة في المكتب."],["There are two maps on the wall.","فيه خريطتين على الجدار."],["Is there a window in the room? — Yes, there is.","فيه نافذة في الغرفة؟ — نعم."],["There aren't any chairs here.","ما فيه كراسي هنا."],["How many students are there? — There are fifteen.","كم طالب موجود؟ — خمسة عشر."],["There is some water in the bottle.","فيه شوي ماء في القارورة."]],
+m:[["There have a desk.","There is a desk.","ما نستخدم have مع there."],["There is two books.","There are two books.","two books جمع."],["Are there a pen?","Is there a pen?","a pen مفرد."]],
+p:"مع النفي والسؤال للجمع نستخدم any: Are there any questions?"},
+{t:"Prepositions of Place",a:"حروف الجر للمكان",
+x:["حروف الجر تحدد وين الشي بالنسبة لشي ثاني. غالباً تجي بعد فعل be: The book is on the desk.",
+"بعضها كلمة وحدة (on, in, under, behind) وبعضها أكثر من كلمة (next to, in front of)، ولازم تقولها كاملة."],
+u:["on = على سطح الشي","in = داخل","under = تحت","behind = خلف","in front of = أمام","next to = بجانب","between … and … = بين … و …","above = فوق (بدون لمس)","near = قريب من"],
+f:[["التركيب","الشي + is/are + حرف الجر + the + المكان"],["السؤال","Where is the…? — It's on/in/under…"]],
+e:[["The book is on the desk.","الكتاب على الطاولة."],["The boots are under the bed.","البسطار تحت السرير."],["The chair is between the desk and the window.","الكرسي بين الطاولة والنافذة."],["He is standing behind the door.","هو واقف خلف الباب."],["The truck is in front of the building.","الشاحنة قدام المبنى."],["The clock is above the board.","الساعة فوق السبورة."]],
+m:[["next the door","next to the door","next تحتاج to."],["between the desk the window","between the desk and the window","between تحتاج and."],["behind of the door","behind the door","behind بدون of."]],
+p:"in front of = قدام الشي من برا. in the front of = في مقدمة الشي من داخل (in the front of the bus)."}],
+v:[["uniform","الزي الرسمي","He is wearing his uniform.","هو لابس زيّه الرسمي."],["barracks","الثكنات / السكن","The students live in the barracks.","الطلاب ساكنين في الثكنات."],["building","مبنى","The office is in that building.","المكتب في ذاك المبنى."],["office","مكتب","The officer is in his office.","الضابط في مكتبه."],["kitchen","مطبخ","There is a table in the kitchen.","فيه طاولة في المطبخ."],["window","نافذة","Open the window, please.","افتح النافذة لو سمحت."],["floor","أرضية / دور","The pen is on the floor.","القلم على الأرض."],["wall","جدار","There is a map on the wall.","فيه خريطة على الجدار."],["jacket","جاكيت","My jacket is black.","جاكيتي أسود."],["boots","بسطار","His boots are clean.","بسطاره نظيف."],["map","خريطة","Look at the map.","شوف الخريطة."],["clock","ساعة حائط","The clock is on the wall.","الساعة على الجدار."],["desk","طاولة مكتب","My book is on the desk.","كتابي على الطاولة."],["hallway","ممر","Don't run in the hallway.","لا تركض في الممر."],["bed","سرير","The bed is next to the window.","السرير جنب النافذة."],["door","باب","Close the door.","سكّر الباب."]],
+q:[["Look! The soldiers ___ now.",["run","are running","runs","running"],1,"Look و now تدل على شي يصير الحين: are + ing."],["There ___ two maps on the wall.",["is","are","be","am"],1,"two maps جمع: There are."],["There ___ a clock in the office.",["are","is","have","has"],1,"a clock مفرد: There is، وما نقول There has."],["The book is ___ the desk.",["on","at","in","to"],0,"on = على سطح الشي."],["She ___ writing a letter.",["are","am","is","be"],2,"she تاخذ is."],["___ they studying English?",["Is","Are","Do","Am"],1,"they تاخذ are."],["The chair is ___ the desk and the window.",["between","next","behind of","in"],0,"between … and."],["I am not ___ TV.",["watch","watching","watches","watched"],1,"بعد am not الفعل مع ing."],["___ there any questions?",["Is","Are","Do","Have"],1,"questions جمع: Are there."],["The truck is in ___ of the building.",["front","next","behind","near"],0,"in front of = قدام."],["He is ___ next to the door.",["stand","standing","stands","stood"],1,"is + ing."],["How many students ___ there?",["is","are","be","has"],1,"students جمع: are."]]};
+
+B[4]={t:"المضارع البسيط، do/does، ظروف التكرار، الملكية",
+i:"هذا الكتاب يعلمك تتكلم عن روتينك اليومي وعاداتك، وتسأل الناس عن عاداتهم، وتقول الأشياء حق مين.",
+g:[
+{t:"Simple Present",a:"المضارع البسيط",
+x:["المضارع البسيط للأشياء اللي تتكرر أو ثابتة: عاداتك، جدولك، الحقائق. I go to class every day يعني هذا روتيني، مو بالضرورة إني رايح الحين.",
+"القاعدة الأهم: مع he و she و it (أو أي اسم مفرد مثل Ali, the officer) نضيف s أو es للفعل. مع الباقي الفعل يبقى على أصله."],
+u:["العادات: I drink tea every morning.","الحقائق: The sun rises in the east.","الجداول: The bus leaves at 7:00.","مع: every day, on Mondays, always, usually, never"],
+f:[["I/You/We/They","+ فعل: I work"],["He/She/It","+ فعل s: He works"],["إضافة es","s, sh, ch, x, o: goes, watches, fixes"],["y بعد ساكن","study → studies"],["have","He has (مو haves)"]],
+e:[["I go to class every day.","أروح للفصل كل يوم."],["He goes to work at 7:00.","يروح الدوام الساعة ٧."],["She watches the news every night.","تتابع الأخبار كل ليلة."],["Water boils at 100 degrees.","الماء يغلي عند ١٠٠ درجة."],["The class starts at eight.","الفصل يبدأ الساعة ثمان."],["My brother studies English.","أخوي يدرس إنجليزي."]],
+m:[["He work here.","He works here.","he تحتاج s."],["They works hard.","They work hard.","they بدون s."],["She haves a car.","She has a car.","have مع she تصير has."]],
+p:"لا تخلط: I work (عادة) و I am working (الحين)."},
+{t:"Do / Does",a:"السؤال والنفي في المضارع البسيط",
+x:["في المضارع البسيط ما نقدر نسأل أو ننفي بالفعل لحاله، نحتاج فعل مساعد: do أو does.",
+"do مع I/you/we/they، و does مع he/she/it. وأهم نقطة: لما تستخدم does، الـ s تنتقل لها والفعل الأساسي يرجع لأصله."],
+u:["سؤال نعم/لا: Do you…? Does he…?","سؤال بكلمة استفهام: Where do you live? When does it start?","النفي: I don't… He doesn't…"],
+f:[["سؤال","Do/Does + فاعل + فعل أصلي ?"],["نفي","don't / doesn't + فعل أصلي"],["جواب قصير","Yes, I do. / No, she doesn't."],["استفهام","What/Where/When + do/does + فاعل + فعل ?"]],
+e:[["Do you speak English? — Yes, I do.","تتكلم إنجليزي؟ — نعم."],["Does he live here? — No, he doesn't.","هو ساكن هنا؟ — لا."],["She doesn't like coffee.","ما تحب القهوة."],["When does the class start?","متى يبدأ الفصل؟"],["Where do they work?","وين يشتغلون؟"],["I don't understand.","ما فهمت."]],
+m:[["Does he lives here?","Does he live here?","بعد does الفعل بدون s."],["He don't know.","He doesn't know.","he مع doesn't."],["Where you live?","Where do you live?","لازم do في السؤال."]],
+p:"don't = do not، doesn't = does not."},
+{t:"Adverbs of Frequency",a:"ظروف التكرار",
+x:["تقول كم مرة تسوي الشي. ترتيبها من الأكثر للأقل: always (١٠٠٪)، usually (٩٠٪)، often (٧٠٪)، sometimes (٥٠٪)، rarely (١٠٪)، never (٠٪).",
+"مكانها: قبل الفعل الأساسي (I always eat)، لكن بعد فعل be (He is always late)."],
+u:["How often do you…? = كم مرة…؟","الجواب: always / every day / once a week / twice a month"],
+f:[["مع فعل عادي","فاعل + ظرف + فعل: I usually walk."],["مع be","فاعل + be + ظرف: She is never late."],["سؤال","How often do you…?"]],
+e:[["I always eat breakfast at six.","دايم أفطر الساعة ست."],["He is never late.","أبداً ما يتأخر."],["We sometimes play football.","أحياناً نلعب كورة."],["She usually walks to class.","غالباً تمشي للفصل."],["How often do you call home? — Twice a week.","كم مرة تتصل على أهلك؟ — مرتين بالأسبوع."]],
+m:[["I eat always rice.","I always eat rice.","الظرف قبل الفعل."],["He never is late.","He is never late.","بعد be."],["I don't never smoke.","I never smoke.","never نفي بنفسها."]],
+p:"once = مرة، twice = مرتين، three times = ثلاث مرات."},
+{t:"Possessive 's & Possessive Adjectives",a:"الملكية",
+x:["عشان تقول الشي حق مين، أضف 's للاسم: Ali's book = كتاب علي.",
+"والضمائر لها كلمات ملكية خاصة: my (لي)، your (لك)، his (له)، her (لها)، its (له لغير العاقل)، our (لنا)، their (لهم)."],
+u:["اسم مفرد: the officer's car","جمع ينتهي بـ s: the students' books","السؤال: Whose book is this? = كتاب مين هذا؟"],
+f:[["مفرد","اسم + 's"],["جمع بـ s","اسم + '"],["ضمائر","my, your, his, her, its, our, their"]],
+e:[["This is Ali's book.","هذا كتاب علي."],["The officer's car is new.","سيارة الضابط جديدة."],["Their uniforms are clean.","زيّهم نظيف."],["Whose jacket is this? — It's Ahmed's.","جاكيت مين هذا؟ — حق أحمد."]],
+m:[["the book of Ali","Ali's book","الأفضل نستخدم 's للأشخاص."],["He is my brother car.","It is my brother's car.","لازم 's."]],
+p:"its = حقه (ملكية)، it's = it is. لا تخلط بينهم."}],
+v:[["breakfast","فطور","I eat breakfast at six.","أفطر الساعة ست."],["lunch","غداء","We have lunch at noon.","نتغدى الظهر."],["dinner","عشاء","Dinner is at seven.","العشاء الساعة سبع."],["usually","عادةً","I usually walk to class.","عادةً أمشي للفصل."],["always","دائماً","He always wears his uniform.","دايم لابس زيّه."],["never","أبداً","She never drinks coffee.","أبداً ما تشرب قهوة."],["weekend","نهاية الأسبوع","I visit my family on the weekend.","أزور أهلي آخر الأسبوع."],["early","مبكر","He gets up early.","يقوم بدري."],["late","متأخر","Don't be late.","لا تتأخر."],["wake up","يصحى","I wake up at 5:30.","أصحى ٥:٣٠."],["get dressed","يلبس","He gets dressed quickly.","يلبس بسرعة."],["schedule","جدول","Check the class schedule.","شيك على جدول الفصول."],["shave","يحلق","He shaves every morning.","يحلق كل صباح."],["brush","يفرّش","Brush your teeth.","فرّش أسنانك."],["often","غالباً / كثير","I often read at night.","كثير أقرأ بالليل."],["sometimes","أحياناً","We sometimes eat out.","أحياناً ناكل برا."]],
+q:[["He ___ to work every day.",["go","goes","going","is go"],1,"he + goes."],["___ you speak English?",["Does","Do","Are","Is"],1,"you مع Do."],["She ___ like coffee.",["don't","doesn't","isn't","not"],1,"she مع doesn't."],["Choose the correct sentence.",["I always eat breakfast at six.","I eat always breakfast at six.","Always I eat breakfast at six.","I eat breakfast always at six."],0,"الظرف قبل الفعل الأساسي."],["He is ___ late.",["never","nevers","not never","no"],0,"بعد be، و never بدون not."],["This is ___ book.",["Ali","Ali's","Alis","of Ali's"],1,"Ali's book."],["___ does the class start? — At 8:00.",["What","When","Where","Who"],1,"الجواب وقت: When."],["They ___ in the barracks.",["lives","live","living","is live"],1,"they بدون s."],["Does he ___ a car?",["has","have","haves","having"],1,"بعد does الفعل أصلي: have."],["___ book is this? — It's mine.",["Who","Whose","Who's","Where"],1,"Whose = حق مين."],["She ___ English every evening.",["study","studys","studies","studying"],2,"y بعد ساكن تصير ies."],["How ___ do you call home? — Once a week.",["many","much","often","long"],2,"How often = كم مرة."]]};
+
+B[5]={t:"ماضي be، الماضي البسيط المنتظم، did",
+i:"هنا تبدأ تتكلم عن الماضي: وين كنت، وش سويت أمس، ومتى صار الشي. تتعلم كيف تسأل وتنفي في الماضي.",
+g:[
+{t:"Was / Were",a:"ماضي فعل be",
+x:["am و is يصيرون في الماضي was، و are يصير were. معناها «كان/كانوا».",
+"تستخدمها لوصف مكان أو حالة في الماضي: I was tired, They were at the airport."],
+u:["الحالة: The weather was cold.","المكان: We were in Riyadh last year.","مع: yesterday, last night, in 2020"],
+f:[["مثبت","I/He/She/It was — You/We/They were"],["نفي","wasn't / weren't"],["سؤال","Was/Were + فاعل …?"],["جواب","Yes, I was. / No, they weren't."]],
+e:[["I was at home yesterday.","كنت في البيت أمس."],["They were in Texas last year.","كانوا في تكساس السنة الماضية."],["Was the weather cold? — Yes, it was.","كان الجو بارد؟ — نعم."],["We weren't late.","ما تأخرنا."],["Where were you last night?","وين كنت البارحة؟"]],
+m:[["They was here.","They were here.","they مع were."],["I were tired.","I was tired.","I مع was."],["Did you was there?","Were you there?","ما نستخدم did مع be."]],
+p:"born دايم مع was/were: I was born in 2000."},
+{t:"Simple Past — Regular Verbs",a:"الماضي البسيط (الأفعال المنتظمة)",
+x:["الماضي البسيط لحدث بدأ وخلص في وقت معروف في الماضي.",
+"الأفعال المنتظمة نضيف لها ed، وتبقى نفسها مع كل الضمائر (ما فيه s للـ he)."],
+u:["حدث منتهي: I called him yesterday.","سلسلة أحداث: He opened the door and walked in."],
+f:[["عادي","+ ed: work → worked"],["ينتهي بـ e","+ d: arrive → arrived"],["ساكن + y","ied: study → studied"],["قصير ساكن-علة-ساكن","نكرر: stop → stopped"],["النطق","/t/ worked، /d/ played، /id/ wanted"]],
+e:[["We watched the movie last night.","شفنا الفيلم البارحة."],["The plane arrived at 9:00.","الطيارة وصلت الساعة ٩."],["He studied for two hours.","ذاكر ساعتين."],["She cleaned her room.","نظفت غرفتها."],["They stopped the truck.","وقّفوا الشاحنة."]],
+m:[["I study yesterday.","I studied yesterday.","yesterday تحتاج ماضي."],["He arriveed.","He arrived.","الفعل ينتهي بـ e، نضيف d بس."]],
+p:"الـ ed تنطق ثلاث طرق، انتبه لها في الاستماع."},
+{t:"Did",a:"السؤال والنفي في الماضي",
+x:["زي do/does في المضارع، الماضي له did، وتستخدم مع كل الضمائر.",
+"بما إن did نفسها ماضي، الفعل بعدها يرجع لأصله: Did you call? مو Did you called?"],
+u:["سؤال نعم/لا: Did you…?","سؤال استفهام: Where did you go?","النفي: I didn't…"],
+f:[["سؤال","Did + فاعل + فعل أصلي ?"],["نفي","didn't + فعل أصلي"],["جواب","Yes, I did. / No, I didn't."]],
+e:[["Did you call your family? — Yes, I did.","اتصلت على أهلك؟ — نعم."],["She didn't open the window.","ما فتحت النافذة."],["Where did they go?","وين راحوا؟"],["What did you eat?","وش أكلت؟"],["He didn't finish his homework.","ما خلّص واجبه."]],
+m:[["She didn't opened.","She didn't open.","بعد didn't أصلي."],["Did he went?","Did he go?","بعد did أصلي."]],
+p:"مع was/were ما نستخدم did: Were you there? مو Did you were."},
+{t:"Past Time Expressions",a:"كلمات وقت الماضي",
+x:["هذي الكلمات تقول لك إن الجملة ماضي: yesterday، last night/week/year، ago، in 2019.",
+"ago تجي بعد المدة: two days ago = قبل يومين. و last ما ياخذ the: last week (مو the last week)."],
+u:["yesterday morning/afternoon","last Monday / last month","an hour ago / three years ago"],
+f:[["…ago","مدة + ago"],["last","last + week/month/year"]],
+e:[["He arrived two days ago.","وصل قبل يومين."],["I saw him last week.","شفته الأسبوع الماضي."],["We graduated in 2019.","تخرجنا ٢٠١٩."]],
+m:[["before two days","two days ago","ago بعد المدة."],["in last week","last week","last بدون in."]],
+p:"yesterday night غلط، قل last night."}],
+v:[["yesterday","أمس","I was busy yesterday.","كنت مشغول أمس."],["last week","الأسبوع الماضي","We had a test last week.","كان عندنا اختبار الأسبوع الماضي."],["ago","قبل (مدة)","He left an hour ago.","طلع قبل ساعة."],["weather","الطقس","The weather was nice.","الجو كان حلو."],["cold","بارد","It was cold this morning.","كان بارد الصبح."],["hot","حار","Summer is hot in Riyadh.","الصيف حار في الرياض."],["rain","مطر / تمطر","It rained last night.","مطرت البارحة."],["snow","ثلج","There was snow in the mountains.","كان فيه ثلج في الجبال."],["travel","يسافر","They traveled by plane.","سافروا بالطيارة."],["airport","مطار","We arrived at the airport.","وصلنا المطار."],["ticket","تذكرة","I have my ticket.","معي تذكرتي."],["arrive","يصل","The bus arrived late.","الباص وصل متأخر."],["visit","يزور","We visited the museum.","زرنا المتحف."],["stay","يبقى / ينزل","I stayed at a hotel.","نزلت في فندق."],["cloudy","غائم","It was cloudy all day.","كان غائم طول اليوم."],["wind","رياح","The wind was strong.","الرياح كانت قوية."]],
+q:[["I ___ at home yesterday.",["am","was","were","be"],1,"I + was."],["They ___ in Texas last year.",["was","were","are","is"],1,"they + were."],["We ___ the movie last night.",["watch","watched","watching","watches"],1,"ماضي: ed."],["___ you call your family yesterday?",["Do","Did","Were","Was"],1,"سؤال فعل عادي ماضي: Did."],["She didn't ___ the window.",["opened","open","opens","opening"],1,"بعد didn't أصلي."],["He arrived two days ___.",["ago","last","before of","yesterday"],0,"مدة + ago."],["___ the weather cold last week?",["Were","Did","Was","Is"],2,"the weather مفرد مع be: Was."],["The plane ___ at 9:00 last night.",["arrive","arrives","arrived","arriving"],2,"arrived."],["Where ___ you last night?",["was","were","did","are"],1,"you + were."],["He ___ for two hours.",["studyed","studied","studys","studing"],1,"ساكن + y → ied."],["I was born ___ 1998.",["at","on","in","ago"],2,"السنة مع in."],["Did he ___ his homework?",["finished","finish","finishes","finishing"],1,"بعد did أصلي."]]};
+
+B[6]={t:"الماضي الشاذ، going to، المعدود وغير المعدود",
+i:"تكمل الماضي بالأفعال الشاذة (أكثر الأفعال استخداماً)، وتتعلم تتكلم عن خططك الجاية، وتعرف الفرق بين much و many في الشراء والكميات.",
+g:[
+{t:"Simple Past — Irregular Verbs",a:"الماضي (الأفعال الشاذة)",
+x:["أفعال ما تمشي على قاعدة ed، ماضيها له شكل خاص لازم ينحفظ. والخبر الزين إن أغلب الأفعال اليومية منها، فبتتعود عليها بسرعة.",
+"في السؤال والنفي نفس قاعدة did: الفعل يرجع لأصله. Did you go? مو Did you went."],
+u:["go → went","buy → bought","eat → ate","see → saw","write → wrote","come → came","get → got","have → had","make → made","take → took","drive → drove","give → gave"],
+f:[["مثبت","فاعل + ماضي شاذ: I went"],["نفي","didn't + أصل: I didn't go"],["سؤال","Did + فاعل + أصل: Did you go?"]],
+e:[["I went to the store yesterday.","رحت المحل أمس."],["She bought a new car.","اشترت سيارة جديدة."],["He wrote the letter an hour ago.","كتب الرسالة قبل ساعة."],["We ate dinner at eight.","تعشينا الساعة ثمان."],["Did you see the sergeant? — Yes, I saw him.","شفت الرقيب؟ — نعم شفته."],["They didn't take the bus.","ما ركبوا الباص."]],
+m:[["I goed.","I went.","go شاذ."],["She buyed.","She bought.","buy شاذ."],["Did you went?","Did you go?","بعد did أصل."]],
+p:"احفظ كل يوم ٥ أفعال شاذة بصوت عالي: go-went، buy-bought…"},
+{t:"Be going to",a:"المستقبل بـ going to",
+x:["نستخدمه لخطة قررتها قبل الكلام، أو توقع عندك دليل عليه الحين (Look at the clouds. It's going to rain).",
+"فعل be يتغير حسب الفاعل، و going to ثابتة، وبعدها الفعل الأصلي."],
+u:["خطة: I'm going to visit my uncle.","توقع بدليل: He's going to fall!","مع: tomorrow, next week, tonight, soon"],
+f:[["مثبت","am/is/are + going to + أصل"],["نفي","am not/isn't/aren't + going to + أصل"],["سؤال","Am/Is/Are + فاعل + going to + أصل ?"]],
+e:[["I am going to visit my uncle tomorrow.","بزور عمي بكرة."],["They are going to play football.","بيلعبون كورة."],["Is he going to travel next week?","هو بيسافر الأسبوع الجاي؟"],["We aren't going to buy a car.","ما راح نشتري سيارة."],["Look at the clouds! It's going to rain.","شوف الغيم! بتمطر."]],
+m:[["I going to study.","I am going to study.","لازم am."],["She is going to visits.","She is going to visit.","بعد to أصل."]],
+p:"في الكلام السريع تسمع gonna = going to."},
+{t:"Countable & Uncountable Nouns",a:"المعدود وغير المعدود",
+x:["المعدود: أشياء نقدر نعدها ولها جمع: a book, two books.",
+"غير المعدود: أشياء ما نعدها ولا لها جمع: water, money, bread, rice, information, equipment. ما ناخذ معها a ولا s.",
+"عشان نعدّها نستخدم وحدة: a bottle of water, a loaf of bread, two kilograms of rice."],
+u:["How many + جمع؟","How much + غير معدود؟ (أو للسعر: How much is it?)","some في المثبت، any في النفي والسؤال","a lot of مع الاثنين"],
+f:[["معدود","a/an، many، a few، How many"],["غير معدود","much، a little، How much"],["الاثنين","some، any، a lot of"]],
+e:[["How many bottles do you need?","كم قارورة تحتاج؟"],["How much money do you have?","كم معك فلوس؟"],["We need some bread.","نحتاج شوي خبز."],["There isn't any rice.","ما فيه رز."],["I have a few friends here.","عندي كم صديق هنا."],["How much is this jacket? — Fifty dollars.","بكم هالجاكيت؟ — خمسين دولار."]],
+m:[["a bread","some bread / a loaf of bread","bread غير معدود."],["How many money?","How much money?","money غير معدود."],["informations","information","ما لها جمع."]],
+p:"equipment و information و advice و furniture كلها غير معدودة، كثير تجي في ALCPT."}],
+v:[["buy","يشتري (bought)","I bought a jacket.","اشتريت جاكيت."],["pay","يدفع (paid)","He paid ten dollars.","دفع عشرة دولار."],["price","سعر","What is the price?","كم السعر؟"],["cheap","رخيص","This shirt is cheap.","القميص رخيص."],["expensive","غالي","The car is expensive.","السيارة غالية."],["store","محل","The store opens at nine.","المحل يفتح تسع."],["bread","خبز","We need some bread.","نحتاج خبز."],["money","فلوس","I don't have much money.","ما معي فلوس كثير."],["kilogram","كيلو","Two kilograms of rice.","كيلوين رز."],["bottle","قارورة","A bottle of water.","قارورة ماء."],["plan","خطة","What are your plans?","وش خططك؟"],["tomorrow","بكرة","I'm going to call him tomorrow.","بتصل عليه بكرة."],["cash","كاش","Do you pay cash?","تدفع كاش؟"],["change","الباقي / فكّة","Here is your change.","هذا الباقي حقك."],["receipt","فاتورة / إيصال","Keep the receipt.","خلّ الفاتورة عندك."],["cost","يكلّف (cost)","It cost twenty dollars.","كلّف عشرين دولار."]],
+q:[["I ___ to the store yesterday.",["go","went","goed","gone"],1,"go → went."],["She ___ a new car last month.",["buyed","bought","buys","buy"],1,"buy → bought."],["I am ___ visit my uncle tomorrow.",["go to","going to","will","goes to"],1,"am going to."],["How ___ money do you have?",["many","much","more","lot"],1,"money غير معدود."],["How ___ bottles of water?",["much","many","any","some"],1,"bottles معدود."],["They ___ going to play football.",["is","are","am","be"],1,"they + are."],["He ___ the letter an hour ago.",["write","wrote","written","writes"],1,"write → wrote."],["We need ___ bread.",["a","an","some","many"],2,"bread غير معدود."],["Did you ___ the sergeant?",["saw","see","seen","sees"],1,"بعد did أصل."],["There isn't ___ water.",["some","any","many","a"],1,"النفي مع any."],["We need new ___.",["equipments","equipment","an equipment","equipmentes"],1,"equipment غير معدود."],["Look at the clouds. It ___ rain.",["is going to","going to","goes to","is go"],0,"توقع بدليل: is going to."]]};
+
+B[7]={t:"المقارنة والتفضيل، will، can/could",
+i:"تتعلم تقارن بين الأشياء (أسرع، أثقل، الأفضل)، وتستخدم will للمستقبل والوعود، وتعبر عن قدرتك الحين وفي الماضي.",
+g:[
+{t:"Comparatives",a:"صيغة المقارنة",
+x:["نقارن بين شيئين. الطريقة تعتمد على طول الصفة:",
+"الصفة القصيرة (مقطع واحد): نضيف er ونستخدم than. الصفة الطويلة (مقطعين أو أكثر غالباً): نحط more قبلها.",
+"الصفة اللي تنتهي بـ y مثل easy و heavy: نحول y إلى ier."],
+u:["قصيرة: fast → faster than","تنتهي e: large → larger","ساكن-علة-ساكن: big → bigger","y: heavy → heavier","طويلة: important → more important","شاذ: good → better، bad → worse، far → farther"],
+f:[["قصيرة","adj + er + than"],["طويلة","more + adj + than"],["المساواة","as + adj + as"],["عدم المساواة","not as + adj + as"]],
+e:[["A truck is heavier than a car.","الشاحنة أثقل من السيارة."],["This road is more dangerous than that one.","هالطريق أخطر من ذاك."],["English is easier than math for me.","الإنجليزي أسهل من الرياضيات عندي."],["My car is as fast as yours.","سيارتي بنفس سرعة سيارتك."],["Today is worse than yesterday.","اليوم أسوأ من أمس."]],
+m:[["more fast","faster","fast قصيرة."],["more easier","easier","لا تجمع more مع er."],["bigger then","bigger than","than بالـ a."],["gooder","better","good شاذة."]],
+p:"than و then: than للمقارنة، then = بعدين."},
+{t:"Superlatives",a:"صيغة التفضيل",
+x:["لما تقارن شي بمجموعة كاملة وتقول إنه الأكثر. دايم معها the.",
+"نفس قاعدة الطول: القصيرة the + est، والطويلة the most."],
+u:["the tallest, the biggest, the easiest","the most important","good → the best، bad → the worst","مع: in the class, in the world, of all"],
+f:[["قصيرة","the + adj + est"],["طويلة","the most + adj"]],
+e:[["This is the tallest building in the city.","هذا أطول مبنى في المدينة."],["Ahmed is the best student in the class.","أحمد أفضل طالب في الفصل."],["This is the most important lesson.","هذا أهم درس."],["It was the worst day of my life.","كان أسوأ يوم في حياتي."]],
+m:[["the most tall","the tallest","tall قصيرة."],["He is best student.","He is the best student.","لازم the."]],
+p:"في المجموعة نقول in the class، وفي الفترة of my life."},
+{t:"Will",a:"المستقبل بـ will",
+x:["will للمستقبل، خصوصاً: قرار تاخذه لحظة الكلام، وعد، عرض مساعدة، أو توقع بدون دليل.",
+"will ما تتغير مع أي ضمير، وبعدها الفعل الأصلي مباشرة."],
+u:["قرار لحظي: The phone is ringing. I'll answer it.","وعد: I will call you.","توقع: I think it will rain.","عرض: I'll help you."],
+f:[["مثبت","will + أصل (I'll, he'll)"],["نفي","won't + أصل"],["سؤال","Will + فاعل + أصل ?"]],
+e:[["I will call you tomorrow.","بتصل عليك بكرة."],["It will rain tomorrow.","بتمطر بكرة."],["I won't be late.","ما راح أتأخر."],["Will you help me? — Sure, I will.","بتساعدني؟ — أكيد."],["I think he'll pass the test.","أتوقع بينجح في الاختبار."]],
+m:[["I will to go.","I will go.","بدون to."],["She wills come.","She will come.","will بدون s."]],
+p:"going to للخطة المسبقة، will للقرار اللحظي."},
+{t:"Can / Could",a:"القدرة",
+x:["can = أقدر (الحين). could = كنت أقدر (في الماضي). وتستخدمان كمان للطلب والإذن.",
+"بعدهم الفعل الأصلي مباشرة، وما ياخذون s ولا to."],
+u:["قدرة: I can swim.","قدرة ماضية: I could read when I was four.","إذن: Can I go?","طلب مؤدب: Could you repeat that?"],
+f:[["مثبت","can/could + أصل"],["نفي","can't / couldn't + أصل"],["سؤال","Can/Could + فاعل + أصل ?"]],
+e:[["I can drive a truck.","أقدر أسوق شاحنة."],["She could swim when she was five.","كانت تعرف تسبح وعمرها خمس."],["I can't hear you.","ما أسمعك."],["Could you repeat that, please?","ممكن تعيد لو سمحت؟"]],
+m:[["I can to drive.","I can drive.","بدون to."],["He cans swim.","He can swim.","بدون s."]],
+p:"في الاستماع can و can't صعب تفرّق بينهم؛ can't نطقها أطول وأوضح."}],
+v:[["fast","سريع","The jet is very fast.","الطيارة سريعة مرة."],["slow","بطيء","The bus is slow.","الباص بطيء."],["heavy","ثقيل","This box is heavy.","الصندوق ثقيل."],["light","خفيف","The bag is light.","الشنطة خفيفة."],["tall","طويل","He is tall.","هو طويل."],["strong","قوي","He is a strong soldier.","جندي قوي."],["weak","ضعيف","The signal is weak.","الإشارة ضعيفة."],["distance","مسافة","What is the distance to the base?","كم المسافة للقاعدة؟"],["mile","ميل","It's ten miles away.","تبعد عشرة أميال."],["speed","سرعة","Check your speed.","انتبه لسرعتك."],["vehicle","مركبة","Park the vehicle here.","وقّف المركبة هنا."],["truck","شاحنة","The truck is heavier than the car.","الشاحنة أثقل."],["wide","عريض","The road is wide.","الطريق عريض."],["narrow","ضيق","The bridge is narrow.","الجسر ضيق."],["deep","عميق","The river is deep.","النهر عميق."],["far","بعيد","The base is far from here.","القاعدة بعيدة من هنا."]],
+q:[["A truck is ___ than a car.",["heavy","heavier","heaviest","more heavy"],1,"heavy → heavier."],["This is the ___ building in the city.",["tall","taller","tallest","most tall"],2,"the tallest."],["English is ___ than math for me.",["easyer","more easy","easier","easiest"],2,"easy → easier."],["This road is ___ dangerous than that one.",["more","most","much","-er"],0,"طويلة: more."],["I ___ call you tomorrow.",["will","am","going","would to"],0,"will + أصل."],["She ___ swim when she was five.",["can","could","cans","can to"],1,"ماضي: could."],["Ahmed is ___ student in the class.",["the best","the better","best","the goodest"],0,"good → the best."],["It ___ rain tomorrow.",["will","wills","will to","is will"],0,"will ثابتة."],["My car is as fast ___ yours.",["than","as","like","so"],1,"as … as."],["This is the ___ important lesson.",["more","most","much","best"],1,"the most."],["Today is ___ than yesterday.",["bad","badder","worse","worst"],2,"bad → worse."],["___ you repeat that, please?",["Could","Should","Must","Will to"],0,"طلب مؤدب: Could you."]]};
+B[8]={t:"الوجوب والنصيحة والطلب، too/enough",
+i:"هذا الكتاب مليان قوانين وتعليمات: وش لازم تسوي، وش ممنوع، وش الأفضل لك. وتتعلم تطلب بأدب، وتقول إن الشي زايد أو ناقص.",
+g:[
+{t:"Must / Have to",a:"الوجوب واللزوم",
+x:["must و have to الاثنين معناهم «لازم». must غالباً لما المتكلم نفسه يشوف الشي ضروري أو في القوانين المكتوبة، و have to لما الالتزام جاي من برا (جدول، دوام، أوامر).",
+"النفي مهم جداً وفيه فخ: mustn't معناها ممنوع، بينما don't have to معناها مو لازم (براحتك).",
+"must ما لها ماضي، نستخدم had to: I had to work yesterday."],
+u:["قانون: You must wear a seatbelt.","التزام: I have to work on Saturday.","ممنوع: You mustn't park here.","مو ضروري: You don't have to wear a tie.","الماضي: had to"],
+f:[["must","must + أصل (كل الضمائر)"],["have to","have to / has to + أصل"],["ممنوع","mustn't + أصل"],["مو لازم","don't/doesn't have to + أصل"],["سؤال","Do you have to…?"],["ماضي","had to + أصل"]],
+e:[["You must wear a helmet.","لازم تلبس خوذة."],["She has to work on Friday.","لازم تداوم الجمعة."],["You mustn't smoke here.","ممنوع التدخين هنا."],["You don't have to come early.","مو لازم تجي بدري."],["Do we have to wear our uniforms? — Yes, you do.","لازم نلبس الزي؟ — نعم."],["I had to stay late yesterday.","اضطريت أتأخر أمس."]],
+m:[["He musts go.","He must go.","must بدون s."],["You must to go.","You must go.","بدون to."],["She have to work.","She has to work.","she مع has."],["I musted go.","I had to go.","الماضي had to."]],
+p:"سؤال شائع في ALCPT: الفرق بين mustn't و don't have to."},
+{t:"Should",a:"النصيحة",
+x:["should = المفروض / الأحسن. تستخدمها لما تنصح أحد أو تقول رأيك عن الشي الصح.",
+"أخف من must: must إلزام، should نصيحة."],
+u:["نصيحة: You should rest.","رأي: We should leave now.","طلب نصيحة: What should I do?"],
+f:[["مثبت","should + أصل"],["نفي","shouldn't + أصل"],["سؤال","Should + فاعل + أصل ?"]],
+e:[["You should see a doctor.","المفروض تشوف دكتور."],["We shouldn't be late.","ما يصير نتأخر."],["What should I study?","وش المفروض أذاكر؟"],["You should drink more water.","الأحسن تشرب ماء أكثر."]],
+m:[["You should to rest.","You should rest.","بدون to."],["He shoulds go.","He should go.","بدون s."]],
+p:"ought to = should بنفس المعنى، تجي أحياناً في الاختبار."},
+{t:"Imperatives & Polite Requests",a:"الأمر والطلب بأدب",
+x:["الأمر في الإنجليزي سهل: تبدأ الجملة بالفعل الأصلي بدون فاعل: Sit down. Open your books.",
+"النهي: Don't + فعل: Don't run.",
+"للطلب بأدب أكثر: Please، أو Could you…? / Would you…? / Can you…?"],
+u:["أمر: Stand up.","نهي: Don't talk.","طلب: Could you open the window?","اقتراح: Let's go. = خلنا نروح."],
+f:[["أمر","فعل أصلي …"],["نهي","Don't + أصل"],["طلب","Could/Would/Can you + أصل ?"],["اقتراح","Let's + أصل"]],
+e:[["Close the door, please.","سكّر الباب لو سمحت."],["Don't run in the hallway.","لا تركض في الممر."],["Could you help me, please?","ممكن تساعدني لو سمحت؟"],["Would you open the window?","ممكن تفتح النافذة؟"],["Let's start the lesson.","خلنا نبدأ الدرس."]],
+m:[["You close the door!","Close the door.","الأمر بدون فاعل."],["Not run!","Don't run!","النهي بـ Don't."],["Let's to go.","Let's go.","بعد Let's أصل."]],
+p:"Would you mind + ing? = تمانع…؟ مثل: Would you mind opening the door?"},
+{t:"Too / Enough",a:"زيادة عن اللزوم / كافي",
+x:["too + صفة = أكثر من اللازم لدرجة إن الشي ما ينفع: too hot to drink.",
+"صفة + enough = بالقدر الكافي: old enough to drive. وبالنفي: not old enough = مو كافي.",
+"enough تجي قبل الاسم: enough money، وبعد الصفة: big enough."],
+u:["too + صفة + to + فعل","صفة + enough + to + فعل","enough + اسم"],
+f:[["too","too + adj (+ to + verb)"],["enough مع صفة","adj + enough"],["enough مع اسم","enough + noun"]],
+e:[["The coffee is too hot to drink.","القهوة حارة مرة ما تنشرب."],["He isn't old enough to drive.","ما وصل للعمر اللي يسوق فيه."],["This box is too heavy for me.","الصندوق ثقيل علي مرة."],["We don't have enough time.","ما عندنا وقت كافي."],["Is the room big enough?","الغرفة كبيرة بما يكفي؟"]],
+m:[["enough old","old enough","enough بعد الصفة."],["very hot to drink","too hot to drink","very ما تعطي معنى عدم القدرة."]],
+p:"too معناها سلبي (مشكلة)، very مجرد تأكيد."}],
+v:[["rule","قانون / قاعدة","Follow the rules.","اتبع القوانين."],["safety","السلامة","Safety comes first.","السلامة أولاً."],["helmet","خوذة","Wear your helmet.","البس خوذتك."],["gloves","قفازات","Put on your gloves.","البس القفازات."],["careful","حذر","Be careful!","انتبه!"],["dangerous","خطير","This area is dangerous.","المنطقة خطيرة."],["permission","إذن","You need permission.","تحتاج إذن."],["allow","يسمح","Smoking is not allowed.","التدخين ممنوع."],["sick","مريض","He is sick today.","مريض اليوم."],["medicine","دواء","Take your medicine.","خذ دواك."],["appointment","موعد","I have a doctor's appointment.","عندي موعد دكتور."],["emergency exit","مخرج طوارئ","Find the emergency exit.","دوّر مخرج الطوارئ."],["seatbelt","حزام الأمان","Fasten your seatbelt.","اربط الحزام."],["warning","تحذير","Read the warning sign.","اقرا لوحة التحذير."],["fever","حرارة / حمّى","He has a fever.","عنده حرارة."],["rest","يرتاح / راحة","You should rest.","الأحسن ترتاح."]],
+q:[["You ___ wear a helmet. It's the rule.",["must","musts","must to","can't to"],0,"قانون: must."],["You look sick. You ___ see a doctor.",["should","shoulds","should to","are should"],0,"نصيحة: should."],["She ___ to work on Friday.",["have","has","must","should"],1,"she + has to."],["You ___ smoke here. It's dangerous.",["mustn't","don't have to","needn't to","shouldn't to"],0,"ممنوع: mustn't."],["___ the door, please.",["Close","Closing","To close","Closes"],0,"الأمر بالفعل الأصلي."],["The coffee is too hot ___ drink.",["for","to","enough","that"],1,"too + adj + to."],["He isn't old ___ to drive.",["too","enough","very","so"],1,"adj + enough."],["___ you help me, please?",["Could","Should","Must","Have"],0,"طلب: Could you."],["Tomorrow is a holiday. You ___ come to class.",["mustn't","don't have to","must","have"],1,"مو لازم (إجازة): don't have to."],["I ___ stay late yesterday.",["must","had to","have to","musted"],1,"الماضي: had to."],["We don't have ___ time.",["enough","too","very","so"],0,"enough + اسم."],["___ go to the dining hall.",["Let's","Let","Let us to","Lets to"],0,"Let's + أصل."]]};
+
+B[9]={t:"المضارع التام: for/since، ever/never، already/yet",
+i:"المضارع التام من أهم قواعد ALCPT. يربط الماضي بالحين: خبراتك، الأشياء اللي خلصتها، والأشياء اللي بدأت وما زالت مستمرة.",
+g:[
+{t:"Present Perfect",a:"المضارع التام",
+x:["يتكون من have أو has + التصريف الثالث للفعل (V3 / past participle).",
+"الفكرة: حدث صار في الماضي لكن المهم أثره أو علاقته بالحين، بدون ما نحدد متى بالضبط. I have finished the report = التقرير خالص وجاهز الحين.",
+"أو حدث بدأ في الماضي وما زال مستمر: I have lived here for two years = جيت قبل سنتين وللحين ساكن."],
+u:["خبرة في الحياة: I have been to Jeddah.","حدث خلص وأثره باقي: I have lost my key.","حدث مستمر لين الحين: She has worked here since 2020.","مع: ever, never, already, yet, just, for, since, so far"],
+f:[["مثبت","I/You/We/They have + V3 — He/She/It has + V3"],["مختصر","I've, he's, they've"],["نفي","haven't / hasn't + V3"],["سؤال","Have/Has + فاعل + V3 ?"],["V3 منتظم","worked, studied (مثل الماضي)"],["V3 شاذ","go-went-gone، see-saw-seen، be-was-been، eat-ate-eaten، write-wrote-written، do-did-done"]],
+e:[["I have finished the report.","خلّصت التقرير."],["She has been in the army for five years.","صار لها في الجيش خمس سنين."],["Have you eaten? — Yes, I have.","أكلت؟ — نعم."],["He hasn't seen the new base.","ما شاف القاعدة الجديدة."],["We have just arrived.","توّنا واصلين."],["They have written three reports so far.","كتبوا ثلاث تقارير لين الحين."]],
+m:[["I have went.","I have gone.","V3 من go هو gone."],["She have finished.","She has finished.","she مع has."],["I have saw him.","I have seen him.","V3 seen."]],
+p:"just = توّه، تجي بين have و V3."},
+{t:"Present Perfect vs. Simple Past",a:"الفرق بين المضارع التام والماضي البسيط",
+x:["هذي أكثر نقطة يغلط فيها الطلاب. القاعدة الذهبية: إذا ذكرت وقت محدد خلص (yesterday, last week, in 2019, ago) استخدم الماضي البسيط.",
+"إذا ما فيه وقت محدد، أو الفترة ما خلصت (today, this week, ever, so far)، استخدم المضارع التام."],
+u:["ماضي بسيط: I saw him yesterday.","مضارع تام: I have seen him (ما يهم متى).","ماضي بسيط: When did you arrive?","مضارع تام: How long have you been here?"],
+f:[["وقت محدد","Simple Past"],["بدون وقت / فترة مستمرة","Present Perfect"]],
+e:[["I saw that movie last week.","شفت الفيلم الأسبوع الماضي."],["I have seen that movie.","قد شفت الفيلم."],["He worked in Dammam in 2018.","اشتغل في الدمام ٢٠١٨."],["He has worked in Dammam since 2018.","يشتغل في الدمام من ٢٠١٨ ولين الحين."]],
+m:[["I have seen him yesterday.","I saw him yesterday.","yesterday وقت محدد."],["When have you arrived?","When did you arrive?","when تسأل عن وقت محدد."]],
+p:"How long + مضارع تام، When + ماضي بسيط."},
+{t:"For / Since",a:"لمدة / منذ",
+x:["الاثنين يجون مع المضارع التام لما الحدث مستمر.",
+"for + مدة زمنية (كم): for two hours, for a week, for ten years.",
+"since + نقطة بداية (متى بدأ): since 2020, since Monday, since 8:00, since I was a child."],
+u:["for: مدة","since: بداية","How long…? = من متى / كم صار لك؟"],
+f:[["for","for + period"],["since","since + point in time"]],
+e:[["They have worked here for three months.","يشتغلون هنا من ثلاث شهور."],["We have lived here since 2020.","ساكنين هنا من ٢٠٢٠."],["How long have you studied English? — For six months.","كم صار لك تدرس إنجليزي؟ — ست شهور."],["I haven't seen him since Monday.","ما شفته من يوم الاثنين."]],
+m:[["since three years","for three years","three years مدة."],["for 2019","since 2019","2019 بداية."]],
+p:"اسأل نفسك: الكلمة مدة (كم)؟ for. بداية (متى)؟ since."},
+{t:"Ever / Never / Already / Yet",a:"كلمات مع المضارع التام",
+x:["ever = في حياتك أبداً، تجي في السؤال: Have you ever…? = قد سبق…؟",
+"never = ما قد أبداً، في جملة مثبتة الشكل لكن معناها نفي.",
+"already = خلاص، تجي في المثبت بين have و V3. yet = للحين / بعد، تجي في النفي والسؤال وآخر الجملة."],
+u:["Have you ever…?","I have never…","I have already…","I haven't … yet. / Have you … yet?"],
+f:[["ever","Have you ever + V3 ?"],["never","have never + V3"],["already","have already + V3"],["yet","haven't + V3 + yet"]],
+e:[["Have you ever been to London?","قد رحت لندن؟"],["I have never flown a plane.","عمري ما طيّرت طيارة."],["He has already completed the mission.","خلّص المهمة خلاص."],["The mechanic hasn't repaired the engine yet.","الميكانيكي للحين ما صلّح المكينة."],["Have you finished yet?","خلّصت؟"]],
+m:[["I haven't never…","I have never…","never فيها النفي."],["I have finished yet.","I have already finished.","yet ما تجي في المثبت."]],
+p:"been to = رحت ورجعت، gone to = راح وللحين هناك: He has gone to Riyadh."}],
+v:[["experience","خبرة / تجربة","He has a lot of experience.","عنده خبرة كبيرة."],["recently","مؤخراً","I have recently moved.","انتقلت قريب."],["mission","مهمة","The mission is complete.","المهمة اكتملت."],["report","تقرير","Write the report.","اكتب التقرير."],["complete","يكمل / مكتمل","We have completed the training.","كمّلنا التدريب."],["repair","يصلح","They repaired the truck.","صلّحوا الشاحنة."],["engine","محرك","The engine is broken.","المحرك خربان."],["mechanic","ميكانيكي","The mechanic is checking it.","الميكانيكي يفحصه."],["tool","أداة","Bring the tools.","جيب العدة."],["check","يفحص","Check the oil.","شيك على الزيت."],["already","خلاص","I've already eaten.","أكلت خلاص."],["yet","للحين","Has he arrived yet?","وصل؟"],["since","منذ","I've been here since May.","أنا هنا من مايو."],["so far","لين الحين","So far, so good.","لين الحين تمام."],["lately","في الفترة الأخيرة","Have you seen him lately?","شفته مؤخراً؟"],["just","توّه","He has just left.","توّه طالع."]],
+q:[["I ___ finished the report.",["has","have","am","did"],1,"I + have."],["She has ___ in the army for five years.",["be","was","been","being"],2,"V3 من be: been."],["We have lived here ___ 2020.",["for","since","ago","from"],1,"بداية: since."],["They have worked here ___ three months.",["since","for","ago","during"],1,"مدة: for."],["Have you ___ been to London?",["ever","never","yet","already"],0,"السؤال: ever."],["The mechanic hasn't repaired the engine ___.",["already","yet","ever","since"],1,"نفي + yet."],["I ___ him yesterday.",["have seen","saw","have see","seen"],1,"yesterday: ماضي بسيط."],["He has ___ completed the mission.",["already","yet","ever","since"],0,"مثبت: already."],["How long ___ you been here?",["did","have","are","were"],1,"How long + مضارع تام."],["I have ___ seen snow.",["ever","never","yet","since"],1,"never في المثبت."],["She has ___ to Riyadh. She is there now.",["been","gone","went","go"],1,"وللحين هناك: gone."],["When ___ you arrive?",["have","did","has","do"],1,"When + ماضي بسيط."]]};
+
+B[10]={t:"الماضي المستمر، ing/to، something/anything",
+i:"تتعلم تحكي قصة في الماضي (وش كنت تسوي لما صار الشي)، وتعرف أي الأفعال ياخذ بعده ing وأيها to، وكيف تستخدم some/any/no مع الأشخاص والأشياء.",
+g:[
+{t:"Past Continuous",a:"الماضي المستمر",
+x:["يوصف حدث كان شغّال في لحظة معينة في الماضي: At 9:00 last night I was studying.",
+"كثير يجي مع الماضي البسيط: الحدث الطويل (الخلفية) بالماضي المستمر، والحدث القصير اللي قاطعه بالماضي البسيط.",
+"when غالباً قبل الحدث القصير، و while قبل الحدث الطويل."],
+u:["لحظة في الماضي: At 8:00 she was driving.","حدث قاطع: I was sleeping when the phone rang.","حدثين بنفس الوقت: While I was cooking, he was cleaning."],
+f:[["مثبت","was/were + V-ing"],["نفي","wasn't/weren't + V-ing"],["سؤال","Was/Were + فاعل + V-ing ?"],["مع when","… was V-ing when … V2"],["مع while","While … was V-ing, … V2"]],
+e:[["I was watching TV when the phone rang.","كنت أشوف التلفزيون لما رن الجوال."],["They were sleeping when the accident happened.","كانوا نايمين لما صار الحادث."],["While she was cooking, he came home.","وهي تطبخ رجع البيت."],["What were you doing at 10:00?","وش كنت تسوي الساعة ١٠؟"],["It was raining all night.","كانت تمطر طول الليل."]],
+m:[["I was watch.","I was watching.","لازم ing."],["They was sleeping.","They were sleeping.","they مع were."],["While I watched TV, the phone was ringing.","While I was watching TV, the phone rang.","الطويل مستمر، القصير بسيط."]],
+p:"اسأل: أي حدث كان مستمر؟ (مستمر) وأي حدث صار فجأة؟ (بسيط)."},
+{t:"Gerunds (V-ing) after Verbs",a:"أفعال بعدها ing",
+x:["بعض الأفعال إذا جا بعدها فعل ثاني، لازم يكون بصيغة ing. ما فيه قاعدة منطقية، لازم تنحفظ.",
+"كمان بعد حروف الجر (in, at, of, about, before, after) دايم ing: interested in learning, before leaving."],
+u:["enjoy, finish, stop, avoid, mind, keep, practice, quit, suggest, consider","بعد حرف جر: good at swimming, thank you for coming"],
+f:[["التركيب","enjoy/finish/avoid… + V-ing"],["بعد حرف الجر","preposition + V-ing"]],
+e:[["I enjoy running in the morning.","أستمتع بالجري الصبح."],["Please avoid being late.","حاول ما تتأخر."],["He finished cleaning his rifle.","خلّص تنظيف سلاحه."],["Would you mind closing the window?","تمانع تسكر النافذة؟"],["I'm interested in learning English.","مهتم أتعلم إنجليزي."]],
+m:[["I enjoy to swim.","I enjoy swimming.","enjoy + ing."],["before leave","before leaving","بعد حرف الجر ing."]],
+p:"stop + ing = يوقف الشي، stop + to = يوقف عشان يسوي شي: He stopped to rest."},
+{t:"Infinitives (to + V) after Verbs",a:"أفعال بعدها to",
+x:["أفعال ثانية يجي بعدها to + الفعل الأصلي. هذي كمان تنحفظ.",
+"بعض الأفعال تقبل الاثنين بنفس المعنى تقريباً: like, love, hate, start, begin."],
+u:["want, need, decide, hope, plan, promise, agree, learn, forget, try, would like, refuse, expect","الاثنين: like, love, start, begin, continue"],
+f:[["التركيب","want/decide/hope… + to + أصل"],["نفي","decided not to + أصل"]],
+e:[["He decided to join the army.","قرر يدخل الجيش."],["I hope to see you soon.","أتمنى أشوفك قريب."],["We need to leave now.","لازم نطلع الحين."],["She promised not to be late.","وعدت ما تتأخر."],["It started to rain. = It started raining.","بدأت تمطر."]],
+m:[["I want go.","I want to go.","want + to."],["He decided joining.","He decided to join.","decide + to."]],
+p:"احفظ قائمتين صغيرة: enjoy/avoid/finish + ing، و want/need/decide/hope + to. هذي من أكثر الأسئلة تكراراً."},
+{t:"Indefinite Pronouns",a:"something / anything / nothing / everything",
+x:["هذي كلمات تتكون من some/any/no/every + thing (شي) أو body/one (شخص) أو where (مكان).",
+"some- في الجملة المثبتة، any- في النفي والسؤال، no- معناها نفي بنفسها ولا نحط معها not، every- = كل.",
+"تعامل معاملة المفرد: Everybody is here (مو are)."],
+u:["something / somebody / somewhere","anything / anybody / anywhere","nothing / nobody / nowhere","everything / everybody / everywhere"],
+f:[["مثبت","some-"],["نفي مع not","any-"],["نفي بدون not","no-"],["سؤال","any- (أو some- في العروض)"]],
+e:[["There isn't anything in the box.","ما فيه شي في الصندوق."],["There is nothing in the box.","ما فيه ولا شي."],["Somebody is at the door.","فيه أحد عند الباب."],["Did anybody call?","أحد اتصل؟"],["Everybody is ready.","الكل جاهز."],["I looked everywhere.","دورت في كل مكان."]],
+m:[["I don't know nothing.","I don't know anything.","لا تجمع نفيين."],["Everybody are here.","Everybody is here.","مفرد."]],
+p:"Would you like something to drink? في العرض نستخدم some حتى لو سؤال."}],
+v:[["accident","حادث","There was an accident on the road.","صار حادث في الطريق."],["injure","يصيب","Two men were injured.","انصاب رجلين."],["emergency","طوارئ","Call in an emergency.","اتصل في الطوارئ."],["ambulance","إسعاف","The ambulance arrived quickly.","الإسعاف وصل بسرعة."],["enjoy","يستمتع","I enjoy reading.","أستمتع بالقراءة."],["avoid","يتجنب","Avoid that road.","تجنب ذاك الطريق."],["decide","يقرر","He decided to stay.","قرر يبقى."],["hope","يتمنى","I hope to pass.","أتمنى أنجح."],["someone","أحد","Someone called you.","أحد اتصل عليك."],["anything","أي شي","Do you need anything?","تحتاج شي؟"],["nothing","ولا شي","I have nothing to say.","ما عندي شي أقوله."],["while","بينما","While I was driving, it rained.","وأنا أسوق مطرت."],["happen","يحدث","What happened?","وش صار؟"],["witness","شاهد","The witness saw everything.","الشاهد شاف كل شي."],["slip","يتزحلق","He slipped on the ice.","تزحلق على الثلج."],["promise","يعد","I promise to help.","أوعدك أساعد."]],
+q:[["I ___ TV when the phone rang.",["watched","was watching","am watching","were watching"],1,"حدث طويل: was + ing."],["They ___ when the accident happened.",["were sleeping","was sleeping","slept","sleeping"],0,"they + were."],["I enjoy ___ in the morning.",["run","to run","running","runs"],2,"enjoy + ing."],["He decided ___ the army.",["join","joining","to join","joins"],2,"decide + to."],["Please avoid ___ late.",["be","being","to be","been"],1,"avoid + ing."],["There isn't ___ in the box.",["nothing","anything","something","everything"],1,"isn't + anything."],["I hope ___ you soon.",["see","to see","seeing","seen"],1,"hope + to."],["While she ___ dinner, he came home.",["cooked","was cooking","cooks","is cooking"],1,"while + مستمر."],["Everybody ___ ready.",["are","is","were","be"],1,"مفرد: is."],["He finished ___ the report.",["write","to write","writing","wrote"],2,"finish + ing."],["I need ___ to the doctor.",["go","going","to go","went"],2,"need + to."],["Thank you for ___.",["come","to come","coming","came"],2,"بعد for: ing."]]};
+
+B[11]={t:"المبني للمجهول، جمل الوصل، الشرط الأول",
+i:"قواعد مستوى متوسط: كيف تتكلم عن الشي اللي انسوّى بدون ما تذكر مين سوّاه، وكيف تربط جملتين بـ who/which/where، وكيف تقول «إذا صار كذا بيصير كذا».",
+g:[
+{t:"Passive Voice",a:"المبني للمجهول",
+x:["في الجملة العادية (المبني للمعلوم) الفاعل أول: The officer wrote the report.",
+"في المبني للمجهول المفعول به يصير بالأول، والفعل يصير be + V3: The report was written (by the officer).",
+"نستخدمه لما الفاعل مو مهم، أو مو معروف، أو واضح. كثير يجي في الأخبار والتعليمات والكتابة الرسمية."],
+u:["مضارع: am/is/are + V3","ماضي: was/were + V3","مضارع تام: has/have been + V3","مستقبل: will be + V3","مع modal: must be done, can be used"],
+f:[["مضارع","is/are + V3"],["ماضي","was/were + V3"],["مضارع تام","has/have been + V3"],["مستقبل","will be + V3"],["ذكر الفاعل","… by + الفاعل"]],
+e:[["English is spoken all over the world.","الإنجليزي يتكلمونه في كل العالم."],["The aircraft was made in the U.S.","الطيارة مصنوعة في أمريكا."],["The letters were delivered yesterday.","الرسائل توصلت أمس."],["The report has been sent.","التقرير انرسل."],["The meeting will be held tomorrow.","الاجتماع بيكون بكرة."],["The telephone was invented by Bell.","الهاتف اخترعه بيل."]],
+m:[["The car was repair.","The car was repaired.","لازم V3."],["The letters was sent.","The letters were sent.","جمع مع were."],["English is speak.","English is spoken.","V3 من speak: spoken."]],
+p:"حدد الزمن من الجملة الأصلية، وحط be بنفس الزمن، وبعده V3 دايم."},
+{t:"Relative Clauses",a:"جمل الوصل (اللي)",
+x:["تربط جملتين عن نفس الشخص أو الشي. بدل: The man is a pilot. He lives next door → The man who lives next door is a pilot.",
+"who للأشخاص، which للأشياء والحيوانات، that للاثنين (في الجمل الأساسية)، where للأماكن، whose للملكية، when للوقت."],
+u:["who: للأشخاص","which: للأشياء","that: للاثنين","where: للمكان","whose: حق مين","when: للوقت"],
+f:[["شخص","اسم + who + فعل"],["شي","اسم + which/that + فعل"],["مكان","اسم مكان + where + جملة"],["ملكية","اسم + whose + اسم"]],
+e:[["The man who lives next door is a pilot.","الرجال اللي ساكن جنبنا طيار."],["The truck which broke down is new.","الشاحنة اللي خربت جديدة."],["This is the base where I work.","هذي القاعدة اللي أشتغل فيها."],["The soldier whose rifle was lost reported it.","الجندي اللي ضاع سلاحه بلّغ."],["I remember the day when we graduated.","أتذكر اليوم اللي تخرجنا فيه."]],
+m:[["The man which…","The man who…","للشخص who."],["The book who…","The book which…","للشي which."],["The man who he lives…","The man who lives…","لا تكرر الضمير."]],
+p:"where = in which / at which."},
+{t:"First Conditional",a:"الشرط الأول (ممكن يصير)",
+x:["لشي حقيقي وممكن يصير في المستقبل، ونتيجته المتوقعة.",
+"جملة if بالمضارع البسيط (حتى لو المعنى مستقبل)، والجواب بـ will.",
+"ممكن تبدأ بالنتيجة: We will stay inside if it rains. (بدون فاصلة)."],
+u:["If + present, will + verb","unless = if not (إلا إذا)","ممكن بدل will: can, may, must, أو أمر"],
+f:[["التركيب","If + مضارع بسيط, will + أصل"],["عكسه","will + أصل + if + مضارع"],["unless","Unless + مثبت = If … not"]],
+e:[["If it rains, we will stay inside.","إذا مطرت بنجلس داخل."],["If you study hard, you will pass.","إذا ذاكرت زين بتنجح."],["Unless you hurry, you will miss the bus.","إذا ما استعجلت بيفوتك الباص."],["If you see him, tell him to call me.","إذا شفته قل له يتصل علي."],["I'll help you if I have time.","بساعدك إذا عندي وقت."]],
+m:[["If it will rain…","If it rains…","ما نحط will بعد if."],["If you study, you pass tomorrow.","If you study, you will pass tomorrow.","الجواب بـ will."]],
+p:"Unless you hurry = If you don't hurry."}],
+v:[["pilot","طيار","The pilot landed safely.","الطيار هبط بسلام."],["aircraft","طائرة","The aircraft is on the runway.","الطيارة على المدرج."],["runway","مدرج","The runway is closed.","المدرج مسكّر."],["take off","تقلع","The plane takes off at noon.","الطيارة تقلع الظهر."],["land","تهبط","We landed in Dallas.","هبطنا في دالاس."],["control tower","برج المراقبة","Call the control tower.","اتصل ببرج المراقبة."],["manufacture","يصنّع","These parts are manufactured in Japan.","القطع تنصنع في اليابان."],["invent","يخترع","The telephone was invented in 1876.","الهاتف انخترع ١٨٧٦."],["signal","إشارة","Wait for the signal.","انتظر الإشارة."],["weather forecast","النشرة الجوية","Check the weather forecast.","شيك النشرة الجوية."],["unless","إلا إذا","We'll go unless it rains.","بنروح إلا إذا مطرت."],["deliver","يوصّل","The mail is delivered daily.","البريد يتوصل يومياً."],["passenger","راكب","The passengers are waiting.","الركاب ينتظرون."],["fuel","وقود","The tank is full of fuel.","الخزان مليان وقود."],["altitude","ارتفاع","The plane is at a high altitude.","الطيارة على ارتفاع عالي."],["delay","تأخير / يؤخر","The flight was delayed.","الرحلة تأخرت."]],
+q:[["The aircraft ___ in the U.S.",["made","was made","is make","were made"],1,"was + V3."],["English ___ all over the world.",["speaks","is spoken","spoken","is speak"],1,"is + V3."],["The man ___ lives next door is a pilot.",["which","who","where","whose"],1,"شخص: who."],["The truck ___ broke down is new.",["who","which","whom","where"],1,"شي: which."],["If it rains, we ___ stay inside.",["will","would","are","did"],0,"الشرط الأول: will."],["If you ___ hard, you will pass.",["study","will study","studied","studying"],0,"بعد if مضارع."],["The letters ___ yesterday.",["delivered","were delivered","was delivered","are delivered"],1,"جمع ماضي: were + V3."],["This is the base ___ I work.",["which","where","who","when"],1,"مكان: where."],["The report has ___ sent.",["be","been","being","was"],1,"has been + V3."],["The soldier ___ rifle was lost reported it.",["who","whose","which","who's"],1,"ملكية: whose."],["___ you hurry, you will miss the bus.",["If","Unless","When","Because"],1,"Unless = If not."],["The meeting will ___ tomorrow.",["held","be held","be hold","holding"],1,"will be + V3."]]};
+
+B[12]={t:"المضارع التام المستمر، الماضي التام، الشرط الثاني، الكلام المنقول",
+i:"آخر كتاب في المستوى هذا يجمع أصعب الأزمنة: كيف تركز على مدة حدث مستمر، وكيف ترتب حدثين في الماضي، وكيف تتخيل مواقف مو حقيقية، وكيف تنقل كلام غيرك.",
+g:[
+{t:"Present Perfect Continuous",a:"المضارع التام المستمر",
+x:["حدث بدأ في الماضي ومستمر للحين (أو توه خالص)، والتركيز على المدة أو على إن الحدث كان شغّال.",
+"يتكون من have/has been + V-ing. الفرق عن المضارع التام: I have written three letters (النتيجة: ثلاث) — I have been writing letters all morning (المدة والنشاط)."],
+u:["مدة: How long have you been waiting?","نشاط مستمر لين الحين: It has been raining since noon.","أثر واضح: You're tired. Have you been running?"],
+f:[["مثبت","have/has been + V-ing"],["نفي","haven't/hasn't been + V-ing"],["سؤال","Have/Has + فاعل + been + V-ing ?"]],
+e:[["I have been waiting for two hours.","لي ساعتين أنتظر."],["She has been studying English since January.","تدرس إنجليزي من يناير."],["How long have you been working here?","كم صار لك تشتغل هنا؟"],["It has been raining all day.","تمطر من الصبح."],["They have been training for the exercise.","يتدربون للمناورة."]],
+m:[["I am waiting for two hours.","I have been waiting for two hours.","مع مدة لين الحين."],["She has been study.","She has been studying.","لازم ing."]],
+p:"أفعال الحالة (know, like, have بمعنى يملك) ما تجي بـ ing: I have known him for years."},
+{t:"Past Perfect",a:"الماضي التام",
+x:["لما يكون عندك حدثين في الماضي وتبي توضح أيهم صار أول، الأقدم يكون بالماضي التام: had + V3.",
+"When I arrived, the plane had already left = الطيارة طارت قبل ما أوصل.",
+"قارن: When I arrived, the plane left = وصلت وبعدها طارت."],
+u:["قبل حدث ماضي: had + V3","مع: before, after, by the time, already, when"],
+f:[["مثبت","had + V3 (كل الضمائر)"],["نفي","hadn't + V3"],["سؤال","Had + فاعل + V3 ?"]],
+e:[["When I arrived, the plane had already left.","لما وصلت كانت الطيارة طارت."],["They had finished the exercise before the officer came.","خلّصوا التمرين قبل ما يجي الضابط."],["I had never seen snow before I went to Colorado.","عمري ما شفت ثلج قبل ما أروح كولورادو."],["By the time we got there, the store had closed.","لين وصلنا كان المحل مسكّر."]],
+m:[["When I arrived, the plane has left.","… had left.","الماضي التام مع حدث ماضي."],["He had went.","He had gone.","V3."]],
+p:"after + had V3 ثم ماضي بسيط: After he had eaten, he went to bed."},
+{t:"Second Conditional",a:"الشرط الثاني (خيالي)",
+x:["لشي مو حقيقي الحين، أو بعيد أو مستحيل تقريباً، ونتخيل نتيجته.",
+"جملة if بالماضي البسيط (رغم إن المعنى حاضر)، والجواب would + أصل.",
+"مع be نستخدم were لكل الضمائر في الإنجليزي الرسمي: If I were you = لو كنت مكانك."],
+u:["حلم: If I were rich, I would…","نصيحة: If I were you, I would…","سؤال تخيلي: What would you do if…?"],
+f:[["التركيب","If + ماضي بسيط, would + أصل"],["be","If I/he/she were…"],["قارن","الأول: If it rains, I will… (ممكن) — الثاني: If it rained, I would… (بعيد)"]],
+e:[["If I were rich, I would buy a plane.","لو كنت غني اشتريت طيارة."],["If he had time, he would help you.","لو عنده وقت كان ساعدك."],["What would you do if you saw a fire?","وش بتسوي لو شفت حريق؟"],["If I were you, I would study more.","لو مكانك ذاكرت أكثر."],["She would travel if she had money.","كانت بتسافر لو معها فلوس."]],
+m:[["If I would have…","If I had…","ما نحط would بعد if."],["If I am you…","If I were you…","خيالي: were."]],
+p:"could و might ممكن بدل would: If I had a car, I could drive you."},
+{t:"Reported Speech",a:"الكلام المنقول",
+x:["لما تنقل كلام أحد بدون ما تقتبسه حرفياً، الزمن غالباً يرجع خطوة للماضي (إذا فعل القول ماضي said/told).",
+"الضمائر وكلمات الوقت والمكان تتغير كمان حسب المنقول عنه."],
+u:["am/is → was، are → were","مضارع بسيط → ماضي بسيط","will → would، can → could","ماضي بسيط → ماضي تام (غالباً)","now → then، today → that day، tomorrow → the next day"],
+f:[["said","He said (that) + جملة"],["told","He told me (that) + جملة"],["أمر","He told me to + أصل / not to + أصل"],["سؤال","He asked if/whether… / He asked where I lived."]],
+e:[["\"I am tired.\" → He said that he was tired.","قال إنه تعبان."],["\"I will come.\" → She said she would come.","قالت إنها بتجي."],["\"I can swim.\" → He said he could swim.","قال إنه يعرف يسبح."],["\"Close the door.\" → He told me to close the door.","قال لي أسكر الباب."],["\"Where do you live?\" → She asked where I lived.","سألت وين أسكن."]],
+m:[["He said me…","He told me… / He said to me…","told مع شخص بدون to."],["She asked where did I live.","She asked where I lived.","بدون ترتيب سؤال."]],
+p:"say بدون مفعول: He said that… — tell لازم مفعول: He told me that…"}],
+v:[["training","تدريب","The training starts Monday.","التدريب يبدأ الاثنين."],["exercise","تمرين / مناورة","The field exercise lasted a week.","المناورة استمرت أسبوع."],["promotion","ترقية","He got a promotion.","ترقّى."],["rank","رتبة","What is your rank?","وش رتبتك؟"],["officer","ضابط","The officer gave the orders.","الضابط أعطى الأوامر."],["sergeant","رقيب","The sergeant checked the line.","الرقيب فتّش الصف."],["deploy","ينتشر / يُنشر","The unit was deployed overseas.","الوحدة انتشرت برا."],["equipment","معدات","Check your equipment.","شيك معداتك."],["supply","إمداد","We need more supplies.","نحتاج إمدادات أكثر."],["previously","سابقاً","He had previously served in the navy.","سبق خدم في البحرية."],["situation","وضع","The situation is under control.","الوضع تحت السيطرة."],["achieve","يحقق","She achieved her goal.","حققت هدفها."],["command","قيادة / أمر","He is in command.","هو القائد."],["duty","واجب / مناوبة","I'm on duty tonight.","عندي مناوبة الليلة."],["unit","وحدة","Our unit is ready.","وحدتنا جاهزة."],["salute","يؤدي التحية","Salute the officer.","أدّ التحية للضابط."]],
+q:[["I ___ waiting for two hours.",["have been","has been","am","was been"],0,"I + have been + ing."],["When I arrived, the plane ___.",["had already left","has already left","already left had","was already leave"],0,"الأقدم: had + V3."],["If I ___ rich, I would buy a plane.",["am","were","will be","be"],1,"خيالي: were."],["If he had time, he ___ help you.",["will","would","can","is"],1,"would."],["She has been ___ English since January.",["study","studied","studying","studies"],2,"has been + ing."],["He said that he ___ tired.",["is","was","were","be"],1,"is → was."],["They ___ the exercise before the officer came.",["had finished","have finished","finish","finishing"],0,"had + V3."],["What ___ you do if you saw a fire?",["will","would","do","did"],1,"if + ماضي → would."],["She said she ___ come.",["will","would","is","can to"],1,"will → would."],["He told me ___ the door.",["close","to close","closing","closed"],1,"told + to + أصل."],["By the time we got there, the store ___.",["closed","had closed","has closed","closes"],1,"الأقدم: had closed."],["If I were you, I ___ study more.",["will","would","am","was"],1,"If I were you, I would."]]};
+
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+let S={done:{},miss:[]};
+try{const r=JSON.parse(localStorage.getItem("alc3-12")||"null");if(r&&r.done&&r.miss)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem("alc3-12",JSON.stringify(S))}catch(e){}};
+let book=3,tab="g",qi=0,picked=null,score=0,mq=null;
+const hsh=s=>{let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16).padStart(8,"0")};
+let cur=null;
+function tts(t){try{if(window.AndroidTTS){window.AndroidTTS.speak(t);return}}catch(e){}try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/___/g,"blank"));u.lang="en-US";u.rate=.9;const v=s.getVoices().find(v=>/en-US/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function say(t){t=t.replace(/___/g,"blank");let done=false;const fb=()=>{if(!done){done=true;tts(t)}};try{if(cur)cur.pause();const a=new Audio("audio/"+hsh(t)+".mp3");cur=a;a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){fb()}}
+const spk=t=>`<button class="sp" data-say="${esc(t)}" aria-label="استمع">${SP}</button>`;
+function shelf(){document.getElementById("shelf").innerHTML=Object.keys(B).map(n=>{const d=Object.keys(S.done[n]||{}).length;return `<button class="bk" data-b="${n}" aria-current="${+n===book}"><small>Book</small><b>${n}</b><span class="pr"><i style="width:${d/B[n].q.length*100}%"></i></span></button>`}).join("")}
+function tabs(){const T=[["g","القواعد"],["v","المفردات"],["q","تدريب"],["m","صندوق الأخطاء"]];document.getElementById("tabs").innerHTML=T.map(([k,l])=>`<button class="tab" role="tab" data-t="${k}" aria-selected="${k===tab}">${l}${k==="m"&&S.miss.length?`<span class="n">${AR(S.miss.length)}</span>`:""}</button>`).join("")}
+function head(){return `<h2>Book ${book}</h2><p class="sub">${fmt(B[book].t)}</p>`}
+const fmt=s=>esc(s).replace(/[A-Za-z0-9][\x20-\x7E]*[A-Za-z0-9.!?'"]|[A-Za-z]/g,m=>{let t='';if(!/ /.test(m)&&/[.!?]$/.test(m)){t=m.slice(-1);m=m.slice(0,-1)}return /[A-Za-z]/.test(m)?`<span class="en">${m}</span>`+t:m+t});
+const mix=fmt;
+function vG(){const b=B[book];return head()+`<div class="intro">${fmt(b.i)}</div><nav class="toc">${b.g.map((g,k)=>`<a href="#g${k}" data-go="g${k}">${esc(g.a)}</a>`).join("")}</nav>`+b.g.map((g,k)=>`<article class="card" id="g${k}"><h3><span class="en">${esc(g.t)}</span>${esc(g.a)}</h3>
+${g.x.map(p=>`<p>${fmt(p)}</p>`).join("")}
+<h4>متى نستخدمها</h4><ul class="uses">${g.u.map(u=>`<li>${mix(u)}</li>`).join("")}</ul>
+<h4>الصيغة</h4><table class="t">${g.f.map(([l,f])=>`<tr><td>${mix(l)}</td><td>${mix(f)}</td></tr>`).join("")}</table>
+<h4>أمثلة</h4>${g.e.map(([e,a])=>`<div class="ex">${spk(e)}<div><span class="en">${esc(e)}</span><span class="ar">${esc(a)}</span></div></div>`).join("")}
+<h4>أخطاء شائعة</h4><table class="t mis">${g.m.map(([w,r,y])=>`<tr><td class="en bad-t">${esc(w)}</td><td class="en ok-t">${esc(r)}</td><td>${fmt(y)}</td></tr>`).join("")}</table>
+<div class="tip">${fmt(g.p)}</div></article>`).join("")}
+function vV(){return head()+`<div class="vgrid">${B[book].v.map(([w,m,s,sa])=>`<div class="voc">${spk(w+". "+s)}<div><div class="w en">${esc(w)}</div><div class="m">${esc(m)}</div><div class="s en">${esc(s)}</div><div class="s">${esc(sa||"")}</div></div></div>`).join("")}</div>`}
+function qCard(q,i,n,label){const [t,o,c,x]=q;const ans=picked!==null;return `<div class="card"><div class="row" style="margin:0"><span>${label} ${AR(i+1)} من ${AR(n)}</span>${spk(t)}</div><div class="meter"><i style="width:${(i)/n*100}%"></i></div><div class="q en">${esc(t)}</div><div class="opts">${o.map((op,k)=>`<button class="opt ${ans&&k===c?"ok":""} ${ans&&k===picked&&k!==c?"bad":""}" data-o="${k}" ${ans?"disabled":""}>${String.fromCharCode(65+k)}. ${esc(op)}</button>`).join("")}</div>${ans?`<div class="fb">${picked===c?'<b class="k">صح!</b>':'<b class="x">غلط.</b> الجواب: <span class="en">'+esc(o[c])+'</span>'}<br>${fmt(x)}</div><div class="row"><button class="g btn" data-say="${esc(t.replace("___",o[c]))}">اسمع الجملة صح</button><button class="btn" id="nx">${i+1<n?"التالي":"النتيجة"}</button></div>`:""}</div>`}
+function vQ(){const Q=B[book].q;if(qi>=Q.length)return head()+`<div class="card" style="text-align:center"><div class="score">${AR(score)}/${AR(Q.length)}</div><p>${score===Q.length?"ممتاز، الكتاب هذا تمام.":score>=Q.length*.75?"زين، راجع الأسئلة اللي غلطت فيها في صندوق الأخطاء.":"راجع القواعد مرة ثانية وجرّب."}</p><div class="row" style="justify-content:center"><button class="btn" id="rs">أعد التدريب</button>${book<12?`<button class="btn g" data-b="${book+1}">الكتاب التالي</button>`:""}</div></div>`;return head()+qCard(Q[qi],qi,Q.length,"سؤال")}
+function vM(){if(!S.miss.length)return `<h2>صندوق الأخطاء</h2><div class="empty">ما فيه أخطاء محفوظة. أي سؤال تغلط فيه في التدريب ينحفظ هنا، وتطلّعه منه إذا جاوبته صح.</div>`;mq=(mq&&S.miss.find(m=>m[0]==mq[0]&&m[1]==mq[1]))||S.miss[0];const q=B[mq[0]].q[mq[1]];return `<h2>صندوق الأخطاء</h2><p class="sub">الأسئلة اللي غلطت فيها من كل الكتب — من Book ${mq[0]}</p>`+qCard(q,S.miss.indexOf(mq),S.miss.length,"خطأ")}
+function render(){shelf();tabs();document.getElementById("view").innerHTML=tab==="g"?vG():tab==="v"?vV():tab==="q"?vQ():vM()}
+function go(b){book=+b;qi=0;picked=null;score=0;if(tab==="m")tab="g";try{history.replaceState(null,"","#book-"+book)}catch(e){location.hash="book-"+book}render();window.scrollTo({top:0})}
+document.addEventListener("click",ev=>{const a=ev.target.closest("a[data-go]");if(a){ev.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:"smooth"});return}const t=ev.target.closest("button");if(!t)return;
+if(t.dataset.say!==undefined){say(t.dataset.say);return}
+if(t.dataset.b){go(t.dataset.b);return}
+if(t.dataset.t){tab=t.dataset.t;picked=null;render();return}
+if(t.dataset.o!==undefined&&picked===null){picked=+t.dataset.o;
+ if(tab==="q"){const c=B[book].q[qi][2];const d=S.done[book]=S.done[book]||{};d[qi]=1;const has=S.miss.findIndex(m=>m[0]==book&&m[1]==qi);if(picked===c){score++;if(has>-1)S.miss.splice(has,1)}else if(has<0)S.miss.push([book,qi])}
+ else{const c=B[mq[0]].q[mq[1]][2];if(picked===c)mq.ok=1}
+ save();render();return}
+if(t.id==="nx"){if(tab==="q"){qi++}else{if(mq.ok){S.miss=S.miss.filter(m=>m!==mq);save()}else{const i=S.miss.indexOf(mq);mq=S.miss[(i+1)%S.miss.length]}if(mq&&mq.ok)mq=null}picked=null;render();return}
+if(t.id==="rs"){qi=0;score=0;picked=null;render()}});
+const h=(location.hash.match(/book-(\d+)/)||[])[1];if(h&&B[h])book=+h;
+try{speechSynthesis.getVoices()}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

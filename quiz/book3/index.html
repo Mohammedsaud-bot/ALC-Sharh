@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار Book 3 – ALC</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#6b7280;--line:#e5e1d8;--accent:#1f4e79;--ok:#1e7a46;--okbg:#e6f4ec;--bad:#b42318;--badbg:#fdecea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+header h1{font-size:1.15rem;margin:0}
+.tag{font-size:.8rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.q{direction:ltr;text-align:left;font-size:1.2rem;font-weight:600;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{direction:ltr;text-align:left;font:inherit;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.btn{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-size:1rem;cursor:pointer}
+.btn.sec{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn[hidden]{display:none}
+.start p{margin:6px 0}
+.big{font-size:2.6rem;font-weight:700;text-align:center;margin:6px 0}
+.rows{margin:12px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.rev{margin-top:14px}
+.rev .item{border-top:1px solid var(--line);padding:10px 0}
+.rev .en{direction:ltr;text-align:left;font-weight:600}
+.rev .ans{direction:ltr;text-align:left}
+.rev .x{color:var(--bad)} .rev .v{color:var(--ok)}
+.muted{color:var(--muted);font-size:.9rem}
+.name{width:100%;font:inherit;font-size:1.05rem;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-top:10px}
+.name:focus{outline:none;border-color:var(--accent)}
+.err{color:var(--bad);font-size:.9rem;min-height:1.4em;margin-top:4px}
+.sent{text-align:center;font-size:.9rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>اختبار Book 3</h1><span class="tag">ALC · 50 سؤال</span></header>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="app" class="card"></div>
+</div>
+<script src="../config.js"></script>
+<script>
+// [السؤال, [الإجابة الصحيحة أولًا, ...خيارات], الشرح, القسم]
+const V="الكلمات", G="القواعد", O="الأضداد";
+const QS=[
+["I'm ___. I want some water.",["thirsty","hungry","late","early"],"thirsty = عطشان، يبي ماء.",V],
+["We eat ___ in the morning at 7:00 a.m.",["breakfast","dinner","lunch","midnight"],"breakfast = الفطور، وجبة الصبح.",V],
+["12:00 at night is ___.",["midnight","noon","morning","afternoon"],"midnight = منتصف الليل.",V],
+["12:00 in the day is ___.",["noon","midnight","evening","night"],"noon = الظهر.",V],
+["Ali ___ his face every morning. He doesn't have a beard.",["shaves","swims","sleeps","learns"],"shave = يحلق.",V],
+["I don't know this word. I'll look it ___ in the dictionary.",["up","at","in","on"],"look up = يدوّر في القاموس.",V],
+["A ___ drives a car or a truck.",["driver","sailor","colonel","civilian"],"driver = سواق.",V],
+["A ___ works in the Navy.",["sailor","soldier","airman","civilian"],"sailor = بحّار في البحرية.",V],
+["People in Japan speak ___.",["Japanese","Chinese","Korean","Spanish"],"Japan ← Japanese.",V],
+["Cairo is in ___.",["Egypt","France","Spain","Canada"],"القاهرة في مصر = Egypt.",V],
+["There are sixty ___ in an hour.",["minutes","seconds","months","years"],"الساعة = 60 دقيقة = minutes.",V],
+["Mark your answers on the ___.",["answer sheet","test booklet","dictionary","mess hall"],"نظلّل الإجابة في ورقة الإجابة = answer sheet.",V],
+["Soldiers eat lunch in the ___.",["mess hall","airplane","truck","test booklet"],"mess hall = المطعم العسكري.",V],
+["A ___ is not in the military.",["civilian","soldier","officer","sailor"],"civilian = مدني.",V],
+["I take a ___ every morning before I get dressed.",["shower","snack","lesson","quiz"],"take a shower = ياخذ دش.",V],
+
+["He ___ up at 6:00 every day.",["gets","get","getting","is get"],"He/She/It + فعل + s.",G],
+["She ___ English at DLI.",["studies","study","studys","studying"],"study ← studies (y تصير ies).",G],
+["They ___ speak French.",["don't","doesn't","isn't","aren't"],"They + don't.",G],
+["___ you speak Arabic? — Yes, I do.",["Do","Does","Are","Is"],"you + Do، والجواب Yes, I do.",G],
+["___ Sara go to bed early? — Yes, she does.",["Does","Do","Is","Are"],"she + Does.",G],
+["Does he swim every day? — No, he ___.",["doesn't","don't","isn't","not"],"Does he…? ← No, he doesn't.",G],
+["Class starts ___ 8:00 a.m.",["at","in","on","for"],"at + ساعة محددة.",G],
+["We have class ___ Monday.",["on","in","at","for"],"on + يوم.",G],
+["___ is your teacher? — Mr. Brown.",["Who","What","Where","When"],"Who = مين (شخص).",G],
+["___ do you eat lunch? — At noon.",["When","Where","Who","What"],"When = متى (وقت).",G],
+["___ is Ahmed from? — Saudi Arabia.",["Where","When","Who","How many"],"Where = وين (مكان).",G],
+["Omar is always early. He ___ late.",["is never","never is","is always","always is"],"never تجي بعد is: is never.",G],
+["___ do you go to the store? — Twice a week.",["How often","How many","Where","Who"],"How often = كم مرة.",G],
+["My father ___ a new car.",["has","have","haves","is have"],"He/She + has.",G],
+["Yesterday, I ___ at home.",["was","were","am","is"],"I + was (ماضي).",G],
+["The students ___ in class last Monday.",["were","was","are","is"],"الجمع + were (ماضي).",G],
+["___ books are on the desk? — Five.",["How many","How often","How","When"],"How many = كم (عدد).",G],
+["I was in Riyadh two days ___.",["ago","last","yesterday","next"],"مدة + ago: two days ago.",G],
+["We were in Jeddah ___ week.",["last","ago","yesterday","before"],"last week = الأسبوع اللي فات.",G],
+["___ you at home last night? — Yes, I was.",["Were","Was","Did","Do"],"you + Were، والجواب Yes, I was.",G],
+["Was he late? — No, he ___.",["wasn't","weren't","isn't","doesn't"],"Was he…? ← No, he wasn't.",G],
+["Ali has a ___.",["new car","car new","news car","car news"],"الصفة قبل الاسم: a new car.",G],
+["I want ___ a sandwich.",["to eat","eat","eating","eats"],"want to + فعل.",G],
+
+["He isn't early. He is ___.",["late","hungry","tall","new"],"عكس early ← late.",O],
+["The opposite of \"before\" is ___.",["after","at","for","ago"],"عكس before ← after.",O],
+["The opposite of \"get up\" is ___.",["go to bed","get dressed","take a shower","shave"],"عكس get up ← go to bed.",O],
+["The opposite of \"always\" is ___.",["never","sometimes","every","how often"],"عكس always ← never.",O],
+["Students learn. Teachers ___.",["teach","study","speak","say"],"عكس learn ← teach.",O],
+["He doesn't ask a question. He gives an ___.",["answer","lesson","hour","test"],"عكس question ← answer.",O],
+["My car isn't old. It's ___.",["new","good","short","tall"],"عكس old ← new.",O],
+["Sami isn't tall. He is ___.",["short","new","late","hungry"],"عكس tall ← short.",O],
+["The opposite of \"yesterday\" is ___.",["tomorrow","ago","last","before"],"عكس yesterday ← tomorrow.",O],
+["The opposite of \"military\" is ___.",["civilian","officer","sailor","soldier"],"عكس military ← civilian.",O],
+["Don't close the door. Please ___ it.",["open","sit","speak","learn"],"عكس close ← open.",O],
+["The opposite of \"noon\" is ___.",["midnight","afternoon","lunch","early"],"عكس noon ← midnight.",O]
+];
+const app=document.getElementById('app'), bar=document.getElementById('bar');
+let order=[], i=0, score=0, wrong=[], bySec={}, student='';
+const QUIZ='Book 3';
+const CFG=window.QUIZ_CONFIG||{}, SHEET=CFG.sheetUrl||'', MAIL=CFG.web3formsKey||'';
+function getSaved(){try{return localStorage.getItem('alc_student')||''}catch(e){return ''}}
+function save(n){try{localStorage.setItem('alc_student',n)}catch(e){}}
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function start(){
+  app.innerHTML=`<div class="start"><p><b>50 سؤال</b> على كلمات وقواعد وأضداد Book 3.</p>
+  <p class="muted">كل سؤال له 4 اختيارات وإجابة وحدة صحيحة. بعد ما تختار يطلع لك الشرح.</p>
+  <label for="nm"><b>اكتب اسمك الثلاثي</b></label>
+  <input class="name" id="nm" autocomplete="name" maxlength="60">
+  <div class="err" id="er"></div>
+  <button class="btn" id="go">ابدأ الاختبار</button></div>`;
+  bar.style.width='0';
+  const nm=document.getElementById('nm'); nm.value=getSaved();
+  document.getElementById('go').onclick=()=>{
+    const n=nm.value.replace(/\s+/g,' ').trim();
+    if(n.length<3||n.split(' ').length<2){document.getElementById('er').textContent='اكتب اسمك الأول واسم العائلة على الأقل';nm.focus();return}
+    student=n; save(n);
+    order=shuf(QS.map((_,k)=>k));i=0;score=0;wrong=[];bySec={};show()};
+}
+function show(){
+  const [q,opts,ex,sec]=QS[order[i]];
+  bar.style.width=(i/QS.length*100)+'%';
+  const o=shuf(opts);
+  app.innerHTML=`<div class="meta"><span>سؤال ${i+1} من ${QS.length}</span><span>${sec}</span></div>
+  <div class="q">${esc(q)}</div>
+  <div class="opts">${o.map(t=>`<button class="opt">${esc(t)}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div>
+  <button class="btn" id="next" hidden>${i+1<QS.length?'التالي':'شوف النتيجة'}</button>`;
+  const btns=[...app.querySelectorAll('.opt')];
+  btns.forEach((b,k)=>b.onclick=()=>{
+    const ok=o[k]===opts[0];
+    bySec[sec]=bySec[sec]||[0,0]; bySec[sec][1]++;
+    btns.forEach((x,m)=>{x.disabled=true;if(o[m]===opts[0])x.classList.add('ok')});
+    const fb=document.getElementById('fb');
+    if(ok){score++;bySec[sec][0]++;fb.className='fb ok';fb.textContent='صح ✓  '+ex}
+    else{b.classList.add('bad');fb.className='fb bad';fb.textContent='غلط ✗  الصحيح: '+opts[0]+' — '+ex;wrong.push([q,o[k],opts[0],ex])}
+    const n=document.getElementById('next');n.hidden=false;n.focus();
+  });
+  document.getElementById('next').onclick=()=>{i++; i<QS.length?show():done()};
+}
+function done(){
+  bar.style.width='100%';
+  const pct=Math.round(score/QS.length*100);
+  const msg=pct>=90?'ممتاز!':pct>=75?'زين جدًا':pct>=60?'زين، راجع أخطاءك':'تحتاج مراجعة';
+  app.innerHTML=`<p style="text-align:center;margin:0 0 4px"><b>${esc(student)}</b></p><div class="big">${score} / ${QS.length}</div>
+  <p style="text-align:center;margin:0">${pct}% · ${msg}</p>
+  <div class="rows">${[V,G,O].map(s=>`<div class="row"><span>${s}</span><span>${(bySec[s]||[0,0])[0]} / ${(bySec[s]||[0,0])[1]}</span></div>`).join('')}</div>
+  ${wrong.length?`<div class="rev"><b>أخطاؤك (${wrong.length})</b>${wrong.map(w=>`<div class="item"><div class="en">${esc(w[0])}</div>
+  <div class="ans"><span class="x">✗ ${esc(w[1])}</span> &nbsp; <span class="v">✓ ${esc(w[2])}</span></div><div class="muted">${esc(w[3])}</div></div>`).join('')}</div>`:''}
+  <div class="sent muted" id="sent"></div>
+  <button class="btn" id="again">أعد الاختبار</button>`;
+  send(pct);
+  document.getElementById('again').onclick=start;
+  window.scrollTo(0,0);
+}
+function send(pct){
+  const el=document.getElementById('sent');
+  if(!SHEET&&!MAIL){return}
+  const s=x=>(bySec[x]||[0,0]).join('/');
+  const wr=wrong.map(w=>w[0]+' ← '+w[1]+' (الصح: '+w[2]+')').join(' | ');
+  const fail=()=>{el.textContent='ما قدرنا نرسل الدرجة. تأكد من الإنترنت وصوّر هذي الشاشة للأستاذ.'};
+  el.textContent='جاري إرسال درجتك للأستاذ…';
+  const jobs=[];
+  if(SHEET) jobs.push(fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({name:student,quiz:QUIZ,score,total:QS.length,pct,v:s(V),g:s(G),o:s(O),wrong:wr})}).then(()=>true));
+  if(MAIL) jobs.push(fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:MAIL,subject:'درجة '+QUIZ+': '+student+' — '+score+'/'+QS.length,from_name:'اختبارات ALC',
+      'اسم الطالب':student,'الاختبار':QUIZ,'الدرجة':score+' / '+QS.length,'النسبة':pct+'%',
+      'الكلمات':s(V),'القواعد':s(G),'الأضداد':s(O),'الأخطاء':wr||'ولا خطأ',
+      'الوقت':new Date().toLocaleString('ar-SA',{timeZone:'Asia/Riyadh'})})})
+    .then(r=>r.json()).then(j=>String(j.success)==='true'));
+  Promise.all(jobs).then(r=>{r.some(Boolean)?el.textContent='✓ وصلت درجتك للأستاذ':fail()}).catch(fail);
+}
+start();
+</script>
+</body>
+</html>
