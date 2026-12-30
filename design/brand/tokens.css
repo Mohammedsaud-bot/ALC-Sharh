@@ -5,17 +5,15 @@
    ========================================================================== */
 
 /* ---------- 1. Fonts (bundled, works offline in the APK) ---------------- */
-@font-face { font-family: "Reem Kufi"; font-weight: 400; font-display: swap; src: url("fonts/reem-kufi-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Reem Kufi"; font-weight: 500; font-display: swap; src: url("fonts/reem-kufi-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Reem Kufi"; font-weight: 700; font-display: swap; src: url("fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Reem Kufi"; font-weight: 400; font-display: swap; src: url("fonts/reem-kufi-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
-@font-face { font-family: "Reem Kufi"; font-weight: 700; font-display: swap; src: url("fonts/reem-kufi-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("fonts/readex-pro-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("fonts/readex-pro-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: "Readex Pro"; font-weight: 700; font-display: swap; src: url("fonts/readex-pro-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("fonts/readex-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("fonts/readex-pro-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Readex Pro"; font-weight: 700; font-display: swap; src: url("fonts/readex-pro-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@font-face { font-family: "Baloo Bhaijaan 2"; font-weight: 700; font-display: swap; src: url("fonts/baloo-bhaijaan-2-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Baloo Bhaijaan 2"; font-weight: 700; font-display: swap; src: url("fonts/baloo-bhaijaan-2-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
 
 :root {
   /* ---------- 2. Color: core palette ------------------------------------ */
@@ -54,8 +52,8 @@
   --focus: #2563EB;
 
   /* ---------- 4. Typography --------------------------------------------- */
-  --ff-display: "Reem Kufi", "Readex Pro", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-  --ff-body: "Readex Pro", "Reem Kufi", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --ff-display: "Baloo Bhaijaan 2", "Readex Pro", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --ff-body: "Readex Pro", "Baloo Bhaijaan 2", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-bold: 700;
