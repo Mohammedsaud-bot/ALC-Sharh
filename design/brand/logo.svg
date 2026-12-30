@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="ALC">
+  <!-- Mark: ink square + marker stroke. Letters use Reem Kufi when the font is loaded. -->
+  <rect x="0" y="0" width="160" height="160" rx="38" fill="#14213D"/>
+  <g transform="rotate(-8 80 96)">
+    <rect x="22" y="84" width="116" height="30" rx="7" fill="#FFD23F"/>
+  </g>
+  <text x="80" y="86" text-anchor="middle" font-family="Reem Kufi, Readex Pro, sans-serif" font-weight="700" font-size="46" fill="#FBF7EF" letter-spacing="1">ALC</text>
+</svg>
