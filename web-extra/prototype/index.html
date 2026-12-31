@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALC · نموذج أولي</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+  .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: var(--sp-5) var(--sp-4) var(--sp-12); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-6); }
+  .brandline { font-family: var(--ff-display); font-weight: 700; font-size: var(--fs-lg); }
+  .streak { display: inline-flex; gap: 6px; align-items: center; }
+  .view[hidden] { display: none; }
+  .hero { background: var(--brand); color: var(--brand-contrast); border-radius: var(--r-lg); padding: var(--sp-6); box-shadow: var(--edge); }
+  .hero h2 { color: inherit; margin-bottom: var(--sp-2); }
+  .hero p { color: inherit; opacity: .85; margin-bottom: var(--sp-5); }
+  .stack { display: grid; gap: var(--sp-4); margin-top: var(--sp-6); }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+  .q { font-family: var(--ff-display); font-weight: 700; font-size: var(--fs-xl); direction: ltr; text-align: left; margin: var(--sp-4) 0 var(--sp-5); line-height: 1.3; }
+  .opts { display: grid; gap: var(--sp-3); }
+  .k { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); display: inline-grid; place-items: center; font-size: var(--fs-sm); font-weight: 700; margin-inline-end: var(--sp-3); flex: none; direction: ltr; }
+  .opt .txt { direction: ltr; flex: 1; }
+  .note { margin-top: var(--sp-4); }
+  .word { display: inline-block; padding: 2px 3px; border-radius: 6px; transition: background var(--dur-base); direction: ltr; }
+  .word.on { background: var(--accent); color: var(--c-navy-700); }
+  .sentence { font-family: var(--ff-display); font-size: var(--fs-xl); direction: ltr; text-align: left; line-height: 1.7; margin: var(--sp-3) 0; }
+  .ar { font-size: var(--fs-md); color: var(--ink-soft); }
+  .big { font-family: var(--ff-display); font-weight: 700; font-size: var(--fs-3xl); line-height: 1; }
+  .wrong-list li { margin-bottom: var(--sp-2); direction: ltr; text-align: left; }
+  .wrong-list { padding-inline-start: var(--sp-5); margin: 0; }
+  .hint { font-size: var(--fs-xs); color: var(--muted); margin-top: var(--sp-3); }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-6); }
+  .nav .btn { font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <span class="brandline">ALC.</span>
+    <span class="chip chip-accent streak" id="streakChip">سلسلة <b id="streak">0</b> أيام</span>
+  </header>
+
+  <!-- HOME -->
+  <main id="home" class="view">
+    <div class="hero">
+      <h2>تمرين اليوم</h2>
+      <p>5 أسئلة من الكلمات اللي درستها. دقيقتين تقريباً.</p>
+      <button class="btn btn-accent btn-block" id="startBtn" type="button">ابدأ التمرين</button>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="row-between"><h3 style="margin:0">مثال اليوم</h3><span class="chip">Book 3</span></div>
+        <div class="sentence" id="exSentence"></div>
+        <div class="ar" id="exAr"></div>
+        <div class="nav" style="margin-top:var(--sp-4)">
+          <button class="btn btn-ghost" id="playBtn" type="button">استمع</button>
+          <button class="btn btn-ghost" id="nextEx" type="button">مثال ثاني</button>
+        </div>
+        <div class="hint">يتم تلوين الكلمة وقت النطق. يعمل بصوت الجهاز.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- QUIZ -->
+  <main id="quiz" class="view" hidden>
+    <div class="row-between">
+      <span class="chip" id="qCount">1 / 5</span>
+      <button class="btn btn-ghost" id="quitBtn" type="button" style="min-height:40px;padding:0 var(--sp-4)">خروج</button>
+    </div>
+    <div class="progress" style="margin-top:var(--sp-4)"><i id="qBar"></i></div>
+    <p class="q" id="qText"></p>
+    <div class="opts" id="qOpts" role="group" aria-label="الإجابات"></div>
+    <div id="qNote" class="note" hidden></div>
+    <div class="hint">اختصار: 1 إلى 4 للاختيار، Enter للتالي</div>
+    <div style="margin-top:var(--sp-6)"><button class="btn btn-block" id="nextBtn" type="button" disabled>التالي</button></div>
+  </main>
+
+  <!-- RESULT -->
+  <main id="result" class="view" hidden>
+    <div class="card" style="text-align:center">
+      <p class="muted" style="margin-bottom:var(--sp-2)">نتيجتك</p>
+      <div class="big"><span id="score">0</span> / 5</div>
+      <p id="resultMsg" style="margin-top:var(--sp-4)"></p>
+    </div>
+    <div class="card" style="margin-top:var(--sp-4)" id="wrongBox">
+      <h3>راجع هذي الكلمات</h3>
+      <ul class="wrong-list" id="wrongList"></ul>
+    </div>
+    <div class="nav">
+      <button class="btn btn-ghost" id="homeBtn" type="button">الرئيسية</button>
+      <button class="btn" id="againBtn" type="button">تمرين جديد</button>
+    </div>
+  </main>
+
+</div>
+
+<script>
+// ---- Sample content (prototype only) ----
+const QUESTIONS = [
+  { q: "I'm ___. I want some water.", opts: ["thirsty","hungry","late","early"], ex: "thirsty = عطشان، يبي ماء." },
+  { q: "12:00 at night is ___.", opts: ["midnight","noon","morning","afternoon"], ex: "midnight = منتصف الليل." },
+  { q: "I don't know this word. I'll look it ___.", opts: ["up","at","in","on"], ex: "look up = يبحث عن الكلمة." },
+  { q: "We eat ___ in the morning at 7:00.", opts: ["breakfast","dinner","lunch","midnight"], ex: "breakfast = الفطور." },
+  { q: "Ali ___ his face every morning.", opts: ["shaves","swims","sleeps","learns"], ex: "shave = يحلق." }
+];
+const EXAMPLES = [
+  { en: "I'm thirsty, so I want some water.", ar: "أنا عطشان، لذلك أبي ماء." },
+  { en: "We eat breakfast together at seven.", ar: "نفطر مع بعض الساعة سبعة." },
+  { en: "Please look up the word in the dictionary.", ar: "رجاءً ابحث عن الكلمة في القاموس." }
+];
+
+// ---- Persistence (streak) ----
+const KEY = 'alc-proto';
+const load = () => JSON.parse(localStorage.getItem(KEY) || '{"streak":0,"last":""}');
+const save = s => localStorage.setItem(KEY, JSON.stringify(s));
+const today = () => new Date().toISOString().slice(0, 10);
+function touchStreak() {
+  const s = load();
+  if (s.last === today()) return s;
+  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  s.streak = s.last === y ? s.streak + 1 : 1;
+  s.last = today();
+  save(s);
+  return s;
+}
+const $ = id => document.getElementById(id);
+const show = v => ['home','quiz','result'].forEach(x => $(x).hidden = x !== v);
+function renderStreak() { $('streak').textContent = load().streak; }
+
+// ---- Quiz ----
+let idx = 0, score = 0, wrong = [], answered = false;
+function startQuiz() {
+  idx = 0; score = 0; wrong = [];
+  show('quiz'); renderQ();
+}
+function renderQ() {
+  answered = false;
+  const item = QUESTIONS[idx];
+  $('qCount').textContent = `${idx + 1} / ${QUESTIONS.length}`;
+  $('qBar').style.width = `${(idx / QUESTIONS.length) * 100}%`;
+  $('qText').textContent = item.q;
+  const shuffled = item.opts.map((t, i) => ({ t, ok: i === 0 })).sort(() => Math.random() - .5);
+  $('qOpts').innerHTML = '';
+  shuffled.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.dataset.ok = o.ok ? '1' : '0';
+    b.innerHTML = `<span class="k">${i + 1}</span><span class="txt"></span>`;
+    b.querySelector('.txt').textContent = o.t;
+    b.addEventListener('click', () => pick(b));
+    $('qOpts').appendChild(b);
+  });
+  $('qNote').hidden = true;
+  $('nextBtn').disabled = true;
+  $('nextBtn').textContent = idx === QUESTIONS.length - 1 ? 'النتيجة' : 'التالي';
+}
+function pick(btn) {
+  if (answered) return;
+  answered = true;
+  const ok = btn.dataset.ok === '1';
+  [...$('qOpts').children].forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('is-correct');
+  });
+  if (ok) score++; else { btn.classList.add('is-wrong'); wrong.push(QUESTIONS[idx]); }
+  $('qNote').hidden = false;
+  $('qNote').className = 'note ' + (ok ? 'note-ok' : 'note-bad');
+  $('qNote').textContent = (ok ? 'أحسنت! ' : 'ليست صحيحة. ') + QUESTIONS[idx].ex;
+  $('nextBtn').disabled = false;
+}
+function next() {
+  if (idx < QUESTIONS.length - 1) { idx++; renderQ(); } else finish();
+}
+function finish() {
+  const s = touchStreak(); renderStreak();
+  show('result');
+  $('score').textContent = score;
+  $('resultMsg').textContent = score === 5 ? 'ممتاز! كمّل بكرة عشان تحافظ على السلسلة.'
+    : score >= 3 ? 'أداء جيد. راجع الكلمات اللي غلطت فيها.'
+    : 'لا تحاتي، الكلمات الغلط بترجع لك في التمرين الجاي.';
+  const ul = $('wrongList'); ul.innerHTML = '';
+  $('wrongBox').hidden = wrong.length === 0;
+  wrong.forEach(w => { const li = document.createElement('li'); li.textContent = `${w.opts[0]} — ${w.ex}`; ul.appendChild(li); });
+}
+
+// ---- Sentence player (word highlight synced to speech timing estimate) ----
+let exI = 0, timers = [];
+function renderEx() {
+  const ex = EXAMPLES[exI];
+  $('exSentence').innerHTML = ex.en.split(' ').map((w, i) => `<span class="word" data-i="${i}">${w}</span>`).join(' ');
+  $('exAr').textContent = ex.ar;
+}
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  const words = [...$('exSentence').querySelectorAll('.word')];
+  words.forEach(w => w.classList.remove('on'));
+  const u = 'speechSynthesis' in window ? new SpeechSynthesisUtterance(EXAMPLES[exI].en) : null;
+  if (u) { u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  // estimate: ~360ms per word at rate .9
+  words.forEach((w, i) => timers.push(setTimeout(() => {
+    words.forEach(x => x.classList.remove('on')); w.classList.add('on');
+  }, i * 360)));
+  timers.push(setTimeout(() => words.forEach(x => x.classList.remove('on')), words.length * 360 + 200));
+}
+
+// ---- Wiring ----
+$('startBtn').addEventListener('click', startQuiz);
+$('nextBtn').addEventListener('click', next);
+$('quitBtn').addEventListener('click', () => { show('home'); });
+$('homeBtn').addEventListener('click', () => show('home'));
+$('againBtn').addEventListener('click', startQuiz);
+$('playBtn').addEventListener('click', play);
+$('nextEx').addEventListener('click', () => { exI = (exI + 1) % EXAMPLES.length; renderEx(); });
+document.addEventListener('keydown', e => {
+  if (!$('quiz').hidden) {
+    if (/^[1-4]$/.test(e.key) && !answered) { const b = $('qOpts').children[+e.key - 1]; if (b) pick(b); }
+    if (e.key === 'Enter' && !$('nextBtn').disabled) next();
+  }
+});
+renderStreak(); renderEx(); show('home');
+</script>
+</body>
+</html>
