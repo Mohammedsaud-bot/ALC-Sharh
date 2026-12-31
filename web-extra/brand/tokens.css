@@ -1,0 +1,227 @@
+/* ==========================================================================
+   ALC Library — Design tokens + base components
+   الهوية البصرية لتطبيق ومكتبة ALC
+   Arabic-first (RTL). Latin text is supported through the same families.
+   ========================================================================== */
+
+/* ---------- 1. Fonts (bundled, works offline in the APK) ---------------- */
+@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("fonts/readex-pro-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("fonts/readex-pro-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Readex Pro"; font-weight: 700; font-display: swap; src: url("fonts/readex-pro-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("fonts/readex-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("fonts/readex-pro-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Readex Pro"; font-weight: 700; font-display: swap; src: url("fonts/readex-pro-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+@font-face { font-family: "Baloo Bhaijaan 2"; font-weight: 700; font-display: swap; src: url("fonts/baloo-bhaijaan-2-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Baloo Bhaijaan 2"; font-weight: 700; font-display: swap; src: url("fonts/baloo-bhaijaan-2-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  /* ---------- 2. Color: core palette ------------------------------------ */
+  --c-navy-900: #0B1530;
+  --c-navy-700: #14213D;   /* Ink — the brand’s primary */
+  --c-navy-500: #34466B;
+  --c-navy-300: #8D9BBE;
+  --c-marker-500: #FFD23F; /* Marker — the highlighter that makes it memorable */
+  --c-marker-100: #FFF3C2;
+  --c-coral-500: #FF6B4A;  /* Spark — used for energy, never for body text */
+  --c-coral-100: #FFE1D8;
+  --c-paper-50: #FBF7EF;   /* Warm paper background (warmer than the old cold grey-blue) */
+  --c-paper-0: #FFFFFF;
+  --c-line-200: #E7E0D2;
+
+  /* ---------- 3. Color: semantic (what the UI means) -------------------- */
+  --bg: var(--c-paper-50);
+  --surface: var(--c-paper-0);
+  --surface-2: #F4EEE2;
+  --ink: var(--c-navy-700);
+  --ink-soft: #3E4B6B;
+  --muted: #5C6785;        /* 5.3:1 on paper — passes AA for small text */
+  --line: var(--c-line-200);
+  --brand: var(--c-navy-700);
+  --brand-contrast: #FFFFFF;
+  --accent: var(--c-marker-500);
+  --accent-soft: var(--c-marker-100);
+  --spark: var(--c-coral-500);
+  --spark-soft: var(--c-coral-100);
+  --ok: #1F9D7A;           /* fills / icons */
+  --ok-ink: #12674D;       /* text on white: 6.8:1 */
+  --ok-soft: #DDF4EC;
+  --bad: #D64545;          /* fills / icons */
+  --bad-ink: #B42318;      /* text on white: 6.6:1 */
+  --bad-soft: #FDE8E6;
+  --focus: #2563EB;
+
+  /* ---------- 4. Typography --------------------------------------------- */
+  --ff-display: "Baloo Bhaijaan 2", "Readex Pro", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --ff-body: "Readex Pro", "Baloo Bhaijaan 2", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fs-xs: 0.8125rem;   /* 13px — meta, captions */
+  --fs-sm: 0.9375rem;   /* 15px — secondary text */
+  --fs-md: 1rem;        /* 16px — body */
+  --fs-lg: 1.1875rem;   /* 19px — lead */
+  --fs-xl: 1.5rem;      /* 24px — section titles */
+  --fs-2xl: 2rem;       /* 32px — page titles */
+  --fs-3xl: 2.75rem;    /* 44px — hero */
+  --lh-tight: 1.2;
+  --lh-body: 1.7;       /* Arabic needs more air than Latin */
+
+  /* ---------- 5. Spacing (4px base) ------------------------------------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* ---------- 6. Shape --------------------------------------------------- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  /* “Offset” shadow: a flat ink edge under elements, like a printed sticker */
+  --edge: 0 4px 0 var(--c-navy-700);
+  --edge-sm: 0 2px 0 var(--c-navy-700);
+  --shadow-soft: 0 10px 30px -12px rgb(20 33 61 / 0.25);
+
+  /* ---------- 7. Motion (interaction design) ----------------------------- */
+  --dur-fast: 120ms;    /* hover, press */
+  --dur-base: 200ms;    /* state change: option picked, tab switch */
+  --dur-slow: 340ms;    /* sheet, progress fill, celebration */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* correct-answer “pop” */
+}
+
+/* ---------- 8. Dark theme (same meaning, different values) -------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1628;
+  --surface: #162340;
+  --surface-2: #1C2B4D;
+  --ink: #F3EFE6;
+  --ink-soft: #CBD3E6;
+  --muted: #9AA6C2;
+  --line: #2A3858;
+  --brand: var(--c-marker-500);
+  --brand-contrast: var(--c-navy-900);
+  --accent: var(--c-marker-500);
+  --accent-soft: #3A3315;
+  --spark-soft: #4A2A22;
+  --ok-ink: #5FD3AE;
+  --ok-soft: #123D31;
+  --bad-ink: #FF8A80;
+  --bad-soft: #4A1F1F;
+  --edge: 0 4px 0 #000;
+  --edge-sm: 0 2px 0 #000;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .display {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  margin: 0 0 var(--sp-3);
+  letter-spacing: 0;
+}
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+p { margin: 0 0 var(--sp-3); color: var(--ink-soft); }
+.muted { color: var(--muted); }
+.ltr { direction: ltr; text-align: left; unicode-bidi: isolate; }
+
+/* Highlighter: the signature — a marker stroke behind key words */
+.mark {
+  background: linear-gradient(transparent 52%, var(--accent) 52%, var(--accent) 92%, transparent 92%);
+  padding: 0 .15em;
+  border-radius: 4px;
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* Button — “press” is the interaction: the edge disappears and the button sinks */
+.btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 48px; padding: 0 var(--sp-6);
+  border: 0; border-radius: var(--r-pill);
+  background: var(--brand); color: var(--brand-contrast);
+  font: inherit; font-weight: var(--fw-bold); font-size: var(--fs-md);
+  box-shadow: var(--edge);
+  cursor: pointer; user-select: none;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background var(--dur-base);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--c-navy-700); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--c-navy-700); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--edge-sm); }
+.btn-accent { background: var(--accent); color: var(--c-navy-700); }
+.btn-spark  { background: var(--spark); color: var(--c-navy-900); }
+.btn-ghost  { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn-ghost:active { box-shadow: inset 0 0 0 2px var(--ink); }
+.btn-block { width: 100%; }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Chip / badge */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: var(--r-pill);
+  font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  background: var(--surface-2); color: var(--ink-soft);
+}
+.chip-accent { background: var(--accent); color: var(--c-navy-700); }
+.chip-ok  { background: var(--ok-soft); color: var(--ok-ink); }
+.chip-bad { background: var(--bad-soft); color: var(--bad-ink); }
+
+/* Quiz option — states are the feedback language of the product */
+.opt {
+  appearance: none; display: flex; align-items: center; width: 100%;
+  min-height: 52px; padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 1.0625rem; text-align: start; cursor: pointer;
+  transition: border-color var(--dur-base), background var(--dur-base), transform var(--dur-fast) var(--ease-out);
+}
+.opt:hover:not(:disabled) { border-color: var(--ink); transform: translateX(-2px); }
+.opt:disabled { cursor: default; }
+.opt.is-correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok-ink); animation: pop var(--dur-slow) var(--ease-spring); }
+.opt.is-wrong   { border-color: var(--bad); background: var(--bad-soft); color: var(--bad-ink); }
+@keyframes pop { 0% { transform: scale(.97); } 100% { transform: scale(1); } }
+
+/* Progress — the marker fills the bar */
+.progress { height: 10px; background: var(--surface-2); border-radius: var(--r-pill); overflow: hidden; }
+.progress > i { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); border-radius: inherit; transition: width var(--dur-slow) var(--ease-out); }
+
+/* Alerts for feedback */
+.note { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+.note-ok  { background: var(--ok-soft); color: var(--ok-ink); }
+.note-bad { background: var(--bad-soft); color: var(--bad-ink); }
+
+/* Reduced motion: keep state changes, drop decoration */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
