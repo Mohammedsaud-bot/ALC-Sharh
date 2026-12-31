@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALC.BOOKS-APP — دليل الهوية البصرية</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .wrap { max-width: 980px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) var(--sp-12); }
+  section { margin-top: var(--sp-12); }
+  .eyebrow { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--muted); letter-spacing: .02em; margin-bottom: var(--sp-2); }
+  .grid { display: grid; gap: var(--sp-4); }
+  .g-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .g-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+  /* Hero */
+  .hero {
+    background: var(--brand); color: var(--brand-contrast);
+    border-radius: var(--r-lg); padding: var(--sp-10) var(--sp-8);
+    display: grid; grid-template-columns: 1fr auto; gap: var(--sp-8); align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero h1 { font-size: var(--fs-3xl); color: inherit; margin-bottom: var(--sp-3); }
+  .hero p { color: inherit; opacity: .85; font-size: var(--fs-lg); max-width: 34ch; }
+  .hero .mark { background: none; padding: 0; color: var(--c-marker-500); }
+  .hero .logo-big { width: 150px; height: 150px; }
+  @media (max-width: 640px) { .hero { grid-template-columns: 1fr; text-align: start; } }
+
+  /* Logo tiles */
+  .tile { border-radius: var(--r-lg); padding: var(--sp-8); display: grid; place-items: center; min-height: 190px; border: 1.5px solid var(--line); }
+  .tile img { width: 96px; height: 96px; }
+  .tile small { display: block; margin-top: var(--sp-3); font-size: var(--fs-xs); }
+  .t-paper { background: var(--c-paper-50); color: var(--c-navy-700); }
+  .t-marker { background: var(--c-marker-500); color: var(--c-navy-700); }
+  .t-navy { background: var(--c-navy-700); color: #FBF7EF; }
+
+  /* Palette */
+  .sw { border-radius: var(--r-md); overflow: hidden; border: 1.5px solid var(--line); background: var(--surface); }
+  .sw .col { height: 110px; padding: var(--sp-3); display: flex; align-items: flex-end; font-weight: var(--fw-bold); }
+  .sw .meta { padding: var(--sp-3) var(--sp-4); font-size: var(--fs-sm); }
+  .sw .meta b { display: block; font-size: var(--fs-md); }
+  .sw .ratio { color: var(--muted); font-size: var(--fs-xs); }
+
+  /* Type specimen */
+  .spec-name { font-size: var(--fs-xs); color: var(--muted); margin-bottom: var(--sp-2); }
+  .spec-display { font-family: var(--ff-display); font-size: var(--fs-3xl); line-height: 1.15; }
+  .spec-body { font-family: var(--ff-body); font-size: var(--fs-lg); }
+  .scale div { display: flex; justify-content: space-between; gap: var(--sp-4); align-items: baseline; border-bottom: 1px solid var(--line); padding: var(--sp-2) 0; }
+  .scale span:first-child { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+
+  /* Interactive demo */
+  .demo { display: grid; gap: var(--sp-6); }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-xs); color: var(--muted); }
+  .q { font-family: var(--ff-display); font-size: var(--fs-xl); font-weight: var(--fw-bold); direction: ltr; text-align: left; margin: 0; }
+  .opts { display: grid; gap: var(--sp-3); }
+  .opts .opt:nth-child(1) .k { background: var(--c-navy-700); color: #fff; }
+  .k { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); display: inline-grid; place-items: center; font-size: var(--fs-sm); font-weight: var(--fw-bold); margin-inline-end: var(--sp-3); flex: none; direction: ltr; }
+  .opt .txt { direction: ltr; flex: 1; }
+  .row-btns { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; }
+
+  /* Motion table */
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  th, td { text-align: start; padding: var(--sp-3); border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: var(--fw-medium); font-size: var(--fs-xs); }
+  td code { font-family: ui-monospace, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; font-size: var(--fs-xs); }
+
+  .theme-toggle { position: fixed; bottom: var(--sp-5); inset-inline-start: var(--sp-5); z-index: 5; }
+  .principle h3 { margin-bottom: var(--sp-2); }
+  .principle .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--accent); color: var(--c-navy-700); font-weight: var(--fw-bold); margin-bottom: var(--sp-3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow" style="color:inherit;opacity:.7">ALC.BOOKS-APP · Visual Identity v1</div>
+      <h1>شرح واضح، <span class="mark">وتذكّر أسرع</span></h1>
+      <p>هوية تحوّل المذاكرة إلى تجربة نظيفة وممتعة: حبر كحلي يعطي الثقة، وهايلايتر أصفر يبرز الفكرة، ودفء ورقي يخفف التوتر.</p>
+    </div>
+    <img class="logo-big" src="logo.svg" alt="شعار ALC">
+  </header>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <section>
+    <div class="eyebrow">المبادئ · Principles</div>
+    <h2>ثلاث كلمات تحكم كل قرار</h2>
+    <div class="grid g-3">
+      <div class="card principle">
+        <div class="num">1</div>
+        <h3>الوضوح قبل الزينة</h3>
+        <p>الخط الكبير والمسافات الواسعة. الطالب يجب أن يفهم الشاشة قبل أن يقرأها.</p>
+      </div>
+      <div class="card principle">
+        <div class="num">2</div>
+        <h3>الهايلايتر هو التمييز</h3>
+        <p>اللون الأصفر لا يُستخدم للزينة. يظهر فقط حين تكون هناك فكرة تستحق الانتباه.</p>
+      </div>
+      <div class="card principle">
+        <div class="num">3</div>
+        <h3>تشجيع، لا عقاب</h3>
+        <p>الخطأ له لون هادئ وشرح فوري. النجاح له حركة صغيرة ترضي دون أن تشتّت.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGO ============ -->
+  <section>
+    <div class="eyebrow">الشعار · Logo</div>
+    <h2>علامة مربعة، وقلم تحت الاسم</h2>
+    <p>مربع بزوايا مستديرة كأنه بطاقة مذاكرة، وخط هايلايتر مائل يمر تحت الحروف. يعمل بالحجم الصغير كأيقونة تطبيق، وبالحجم الكبير كترويسة.</p>
+    <div class="grid g-3">
+      <div class="tile t-paper"><img src="logo.svg" alt=""><small>على الورق — الأساسي</small></div>
+      <div class="tile t-navy"><img src="logo.svg" alt=""><small>على الكحلي — عكسي</small></div>
+      <div class="tile t-marker"><img src="logo.svg" alt=""><small>على الأصفر — للتمييز</small></div>
+    </div>
+  </section>
+
+  <!-- ============ COLOR ============ -->
+  <section>
+    <div class="eyebrow">الألوان · Color</div>
+    <h2>حبر، ورق، وهايلايتر</h2>
+    <p>نسب التباين محسوبة لحالات النص الفعلية (WCAG). الأخضر والأحمر للنص يستخدمان نسخة داكنة لضمان القراءة.</p>
+    <div class="grid g-3">
+      <div class="sw"><div class="col" style="background:#14213D;color:#FBF7EF">Ink</div><div class="meta"><b>حبر · #14213D</b><span class="ratio">على الورق 15.0:1 — نص أساسي</span></div></div>
+      <div class="sw"><div class="col" style="background:#FFD23F;color:#14213D">Marker</div><div class="meta"><b>هايلايتر · #FFD23F</b><span class="ratio">نص حبر فوقه 11.1:1 — تمييز</span></div></div>
+      <div class="sw"><div class="col" style="background:#FBF7EF;color:#14213D">Paper</div><div class="meta"><b>ورق · #FBF7EF</b><span class="ratio">الخلفية الأساسية، أدفأ من الرمادي البارد</span></div></div>
+      <div class="sw"><div class="col" style="background:#FF6B4A;color:#0B1530">Spark</div><div class="meta"><b>شرارة · #FF6B4A</b><span class="ratio">للطاقة والإعلانات فقط، نص داكن عليها</span></div></div>
+      <div class="sw"><div class="col" style="background:#E8F6F0;color:#12674D">Correct</div><div class="meta"><b>صح · #12674D نص</b><span class="ratio">6.8:1 على الأبيض</span></div></div>
+      <div class="sw"><div class="col" style="background:#FDE8E6;color:#B42318">Wrong</div><div class="meta"><b>غلط · #B42318 نص</b><span class="ratio">6.6:1 على الأبيض — لا عقاب، شرح فقط</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ TYPE ============ -->
+  <section>
+    <div class="eyebrow">الخطوط · Typography</div>
+    <h2>Baloo Bhaijaan 2 للعناوين، Readex Pro للنص</h2>
+    <p>بالوز بهادور تعطي العناوين طابعاً ودوداً وواضحاً، تناسب تطبيق تعلم يحب الطالب فتحه. ريدكس برو صُممت للعربية واللاتينية معاً، وتبقى مريحة للقراءة الطويلة.</p>
+    <div class="grid g-2">
+      <div class="card">
+        <div class="spec-name">Baloo Bhaijaan 2 · 700 — Display</div>
+        <div class="spec-display">مفهوم الاشتقاق</div>
+        <div class="spec-display ltr" style="font-size:var(--fs-2xl)">Verb · Noun · Quiz</div>
+      </div>
+      <div class="card">
+        <div class="spec-name">Readex Pro · 400 / 500 — Body</div>
+        <div class="spec-body">الكلمة تُفهم أسرع حين تكون الأسطر مريحة، والمسافات كافية، والنص لا يصرخ.</div>
+        <div class="spec-body ltr" style="font-size:var(--fs-md)">Read carefully — the answer is in the example.</div>
+      </div>
+    </div>
+    <div class="card scale" style="margin-top:var(--sp-4)">
+      <div><span>--fs-3xl · 44 / display</span><span style="font-family:var(--ff-display);font-weight:700;font-size:var(--fs-3xl);line-height:1.2">عنوان الصفحة</span></div>
+      <div><span>--fs-2xl · 32 / title</span><span style="font-family:var(--ff-display);font-weight:700;font-size:var(--fs-2xl)">عنوان الدرس</span></div>
+      <div><span>--fs-xl · 24 / section</span><span style="font-family:var(--ff-display);font-weight:700;font-size:var(--fs-xl)">الأفعال الشاذة</span></div>
+      <div><span>--fs-md · 16 / body</span><span>نص الشرح يبقى هنا بارتفاع سطر 1.7 للعربية.</span></div>
+      <div><span>--fs-xs · 13 / meta</span><span class="muted" style="font-size:var(--fs-xs)">السؤال 12 من 50</span></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPONENTS ============ -->
+  <section>
+    <div class="eyebrow">المكونات · Components</div>
+    <h2>الأزرار تنضغط، والإجابات تتكلم</h2>
+    <div class="card" style="display:grid;gap:var(--sp-6)">
+      <div class="row-btns">
+        <button class="btn">ابدأ الاختبار</button>
+        <button class="btn btn-accent">راجع الشرح</button>
+        <button class="btn btn-spark">تحدّي اليوم</button>
+        <button class="btn btn-ghost">رجوع</button>
+        <button class="btn" disabled>قريباً</button>
+      </div>
+      <div class="row-btns">
+        <span class="chip">الكلمات</span>
+        <span class="chip chip-accent">جديد</span>
+        <span class="chip chip-ok">صح ✓</span>
+        <span class="chip chip-bad">غلط</span>
+      </div>
+      <div>
+        <div class="spec-name">Progress — الهايلايتر يملأ الشريط</div>
+        <div class="progress" style="--p:64%"><i></i></div>
+      </div>
+      <div class="grid g-2">
+        <div class="note note-ok">أحسنت! <b>thirsty</b> = عطشان.</div>
+        <div class="note note-bad">ليست صحيحة. الكلمة الصحيحة <b>hungry</b>، وتعني جائع.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTERACTION DEMO ============ -->
+  <section>
+    <div class="eyebrow">التفاعل · Interaction</div>
+    <h2>جرّب سؤالاً حقيقياً</h2>
+    <p>اضغط أي إجابة. الصحيحة تنبض بخضرة، والخاطئة تُعرض معها الإجابة الصحيحة. لاحظ أن الأزرار الأخرى تتعطل بعد الاختيار.</p>
+    <div class="card demo" id="demo">
+      <div class="q-meta"><span>الكلمات · Book 3</span><span class="ltr">1 / 5</span></div>
+      <div class="progress" style="--p:20%"><i></i></div>
+      <p class="q">I'm ___. I want some water.</p>
+      <div class="opts" role="group" aria-label="الإجابات">
+        <button class="opt" data-ok="1"><span class="k">A</span><span class="txt">thirsty</span></button>
+        <button class="opt" data-ok="0"><span class="k">B</span><span class="txt">hungry</span></button>
+        <button class="opt" data-ok="0"><span class="k">C</span><span class="txt">late</span></button>
+        <button class="opt" data-ok="0"><span class="k">D</span><span class="txt">early</span></button>
+      </div>
+      <div id="fb" class="note" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ MOTION ============ -->
+  <section>
+    <div class="eyebrow">الحركة · Motion</div>
+    <h2>ثلاث سرعات، ومنحنى واحد للطبيعة</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>الحالة</th><th>المدة</th><th>المنحنى</th><th>مثال</th></tr></thead>
+        <tbody>
+          <tr><td>ضغط وتمرير</td><td><code>120ms</code></td><td><code>ease-out</code></td><td>الزر يهبط 4px عند الضغط</td></tr>
+          <tr><td>تغيّر الحالة</td><td><code>200ms</code></td><td><code>ease-out</code></td><td>اختيار إجابة، تبديل تبويب</td></tr>
+          <tr><td>احتفال / تعبئة</td><td><code>340ms</code></td><td><code>spring</code></td><td>نبضة الإجابة الصحيحة، الشريط يمتلئ</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:var(--sp-4);font-size:var(--fs-sm)">الحركة الزخرفية تختفي تلقائياً عند تفعيل «تقليل الحركة» في الجهاز، وتبقى تغيرات الحالة.</p>
+    </div>
+  </section>
+
+  <!-- ============ DO / DON'T ============ -->
+  <section>
+    <div class="eyebrow">الاستخدام · Do &amp; Don't</div>
+    <div class="grid g-2">
+      <div class="card"><span class="chip chip-ok">افعل</span>
+        <p style="margin-top:var(--sp-3)">استخدم الهايلايتر خلف كلمة واحدة أو فكرة واحدة في الشاشة.</p>
+        <p>اجعل الزر الأساسي كحلياً، والثانوي بإطار فقط.</p></div>
+      <div class="card"><span class="chip chip-bad">لا تفعل</span>
+        <p style="margin-top:var(--sp-3)">لا تضع أكثر من لون تمييز في شاشة واحدة، ولا تستخدم الأحمر لنص عادي.</p>
+        <p>لا تحوّل الخطأ إلى صفحة عقاب، والشرح دائماً أهم من النتيجة.</p></div>
+    </div>
+  </section>
+
+  <p class="muted" style="margin-top:var(--sp-12);font-size:var(--fs-sm)">ملفات الهوية: <code class="ltr">design/brand/tokens.css</code> · <code class="ltr">design/brand/logo.svg</code> · <code class="ltr">design/brand/fonts/</code></p>
+</div>
+
+<button class="btn btn-ghost theme-toggle" id="theme" type="button">الوضع الداكن</button>
+
+<script>
+  // Quiz demo: the one correct answer is data-ok="1"
+  (function () {
+    const demo = document.getElementById('demo');
+    const fb = document.getElementById('fb');
+    const opts = [...demo.querySelectorAll('.opt')];
+    opts.forEach(btn => btn.addEventListener('click', () => {
+      if (opts.some(o => o.disabled)) return;
+      const ok = btn.dataset.ok === '1';
+      opts.forEach(o => {
+        o.disabled = true;
+        if (o.dataset.ok === '1') o.classList.add('is-correct');
+      });
+      if (!ok) btn.classList.add('is-wrong');
+      fb.hidden = false;
+      fb.className = 'note ' + (ok ? 'note-ok' : 'note-bad');
+      fb.textContent = ok
+        ? 'أحسنت! thirsty = عطشان، يبي ماء.'
+        : 'ليست صحيحة. الكلمة الصحيحة thirsty = عطشان، يبي ماء.';
+    }));
+  })();
+
+  // Theme toggle to check both modes
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme');
+    btn.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      btn.textContent = dark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    });
+  })();
+</script>
+</body>
+</html>
